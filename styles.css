@@ -6347,6 +6347,12 @@ font-size: 0.38em !important;
     order: 5 !important;
   }
 
+  #sweet-blossom-premiere {
+    order: 5 !important;
+    width: 96% !important;
+    margin: 18px auto !important;
+  }
+
   #audience-reactions {
     order: 6 !important;
   }
