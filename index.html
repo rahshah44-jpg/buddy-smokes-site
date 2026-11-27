@@ -4206,8 +4206,8 @@ document.getElementById("top-story-wistia-5")
   if (sweetBlossomButton && sweetBlossomPlayer) {
     sweetBlossomButton.addEventListener("click", function (event) {
       event.preventDefault();
-      sweetBlossomButton.blur();
-      sweetBlossomPlayer.currentTime = 0;
+sweetBlossomPlayer.silentAutoplay = false;
+sweetBlossomPlayer.muted = false;
       playFeaturedVideo(sweetBlossomPlayer);
     });
 
