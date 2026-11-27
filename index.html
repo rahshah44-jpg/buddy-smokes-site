@@ -4178,10 +4178,12 @@ document.getElementById("top-story-wistia-5")
     player.play();
 
     if (player.id === "top-story-wistia-5") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+window.scrollTo({
+  top: window.matchMedia("(max-width: 720px)").matches
+    ? mediaFrame.getBoundingClientRect().top + window.scrollY - 12
+    : 0,
+  behavior: "smooth"
+});
     } else {
       document.getElementById("featured-video").scrollIntoView({
         behavior: "smooth",
