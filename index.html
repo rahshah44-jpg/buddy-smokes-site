@@ -209,7 +209,7 @@ src="https://www.youtube.com/embed/znN4-aRryEI?rel=0"
 <wistia-player id="top-story-wistia-2" media-id="sby7c4l2dy" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
 <wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
 <wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-
+<wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
 <button
   type="button"
   class="archive-player-close"
@@ -4148,6 +4148,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="https://fast.wistia.com/embed/sby7c4l2dy.js" async type="module"></script>
 <script src="https://fast.wistia.com/embed/9jkfadh9mi.js" async type="module"></script>
 <script src="https://fast.wistia.com/embed/wkthxdbzml.js" async type="module"></script>
+<script src="https://fast.wistia.com/embed/hloky4vyc7.js" async type="module"></script>  
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const archiveItems = document.querySelectorAll("#archive .archive-item");
@@ -4155,7 +4156,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("top-story-wistia-1"),
     document.getElementById("top-story-wistia-2"),
     document.getElementById("top-story-wistia-3"),
-    document.getElementById("top-story-wistia-4")
+document.getElementById("top-story-wistia-4"),
+document.getElementById("top-story-wistia-5")
   ];
   const mediaFrame = document.querySelector("#featured-video .featured-media");
   const youtubePlayer = document.querySelector(".featured-youtube-video");
@@ -4163,36 +4165,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!mediaFrame || !closeButton || players.some(player => !player)) return;
 
-  players.forEach(function (player, index) {
+  function playFeaturedVideo(player) {
+    if (youtubePlayer) youtubePlayer.src = youtubePlayer.src;
+
+    players.forEach(function (otherPlayer) {
+      if (typeof otherPlayer.pause === "function") otherPlayer.pause();
+      otherPlayer.classList.remove("is-active");
+    });
+
+    player.classList.add("is-active");
+    mediaFrame.classList.add("wistia-active");
+    player.play();
+
+    document.getElementById("featured-video").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  players.slice(0, 4).forEach(function (player, index) {
     const item = archiveItems[index];
     if (!item) return;
 
     item.addEventListener("click", function (event) {
       event.preventDefault();
-
-      if (youtubePlayer) youtubePlayer.src = youtubePlayer.src;
-
-      players.forEach(function (otherPlayer) {
-        if (typeof otherPlayer.pause === "function") otherPlayer.pause();
-        otherPlayer.classList.remove("is-active");
-      });
-
-      player.classList.add("is-active");
-      mediaFrame.classList.add("wistia-active");
-      player.play();
-
-      document.getElementById("featured-video").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      playFeaturedVideo(player);
     });
   });
+
+  const sweetBlossomButton = document.getElementById("watch-sweet-blossom");
+  const sweetBlossomPlayer = document.getElementById("top-story-wistia-5");
+
+  if (sweetBlossomButton && sweetBlossomPlayer) {
+    sweetBlossomButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      playFeaturedVideo(sweetBlossomPlayer);
+    });
+
+    sweetBlossomPlayer.addEventListener("ended", function () {
+      if (sweetBlossomPlayer.classList.contains("is-active")) {
+        closeButton.click();
+      }
+    });
+  }
 
   closeButton.addEventListener("click", function () {
     players.forEach(function (player) {
       if (typeof player.pause === "function") player.pause();
       player.classList.remove("is-active");
     });
+
     mediaFrame.classList.remove("wistia-active");
     closeButton.blur();
   });
