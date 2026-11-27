@@ -4177,10 +4177,17 @@ document.getElementById("top-story-wistia-5")
     mediaFrame.classList.add("wistia-active");
     player.play();
 
-    document.getElementById("featured-video").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    if (player.id === "top-story-wistia-5") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    } else {
+      document.getElementById("featured-video").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
   }
 
   players.slice(0, 4).forEach(function (player, index) {
@@ -4199,6 +4206,8 @@ document.getElementById("top-story-wistia-5")
   if (sweetBlossomButton && sweetBlossomPlayer) {
     sweetBlossomButton.addEventListener("click", function (event) {
       event.preventDefault();
+      sweetBlossomButton.blur();
+      sweetBlossomPlayer.currentTime = 0;
       playFeaturedVideo(sweetBlossomPlayer);
     });
 
@@ -4207,11 +4216,28 @@ document.getElementById("top-story-wistia-5")
         closeButton.click();
       }
     });
+
+    document.addEventListener("click", function (event) {
+      if (
+        sweetBlossomPlayer.classList.contains("is-active") &&
+        sweetBlossomPlayer.state === "paused" &&
+        !event.composedPath().includes(mediaFrame) &&
+        !event.composedPath().includes(sweetBlossomButton)
+      ) {
+        closeButton.click();
+      }
+    }, true);
   }
 
   closeButton.addEventListener("click", function () {
     players.forEach(function (player) {
       if (typeof player.pause === "function") player.pause();
+
+      if (player.id === "top-story-wistia-5" &&
+          player.classList.contains("is-active")) {
+        player.currentTime = 0;
+      }
+
       player.classList.remove("is-active");
     });
 
