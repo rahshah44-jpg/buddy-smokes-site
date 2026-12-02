@@ -6878,3 +6878,42 @@ background: rgba(0, 0, 0, 0.15) !important;
   }
 
 }
+
+/* =========================================================
+   EGGSHELL BACKGROUND AND BLACK SECTION HEADINGS
+   ========================================================= */
+
+html {
+  background: #f3eed8 !important;
+}
+
+body::before {
+  opacity: 0.08 !important;
+}
+
+body::after {
+  background: transparent !important;
+}
+
+/* BLACK SECTION HEADINGS */
+
+.culture-title h2,
+.reactions-heading > span,
+.podcast-section-heading > span,
+#interviews .lower-section-heading h2,
+#characters .lower-section-heading h2,
+#culture-banner h2 {
+  color: #000000 !important;
+}
+
+/* MATCHING DIVIDER LINES */
+
+.culture-title .culture-line,
+.culture-title .culture-line:first-child,
+.culture-title .culture-line:last-child,
+.reactions-heading-line,
+.podcast-heading-line,
+#interviews .lower-heading-line,
+#characters .lower-heading-line {
+  background: rgba(0, 0, 0, 0.40) !important;
+}
