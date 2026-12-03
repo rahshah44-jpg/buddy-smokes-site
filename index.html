@@ -13,14 +13,155 @@
     content="Buddy Smokes and The Resin Team — music, interviews, cannabis culture and original entertainment."
   >
 
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   
+
 <body>
+
+<script>
+  document.documentElement.classList.add("buddy-age-locked");
+
+  try {
+    if (Number(localStorage.getItem("buddy-age-approved-until")) > Date.now()) {
+      document.documentElement.classList.remove("buddy-age-locked");
+    }
+  } catch (error) {}
+</script>
+
+<!-- =======================================================
+     LANDING PAGE — 21+ AGE GATE
+     ======================================================= -->
+
+<div id="buddy-age-gate"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="buddy-age-title">
+
+  <div class="buddy-landing-panel">
+
+    <div class="buddy-landing-intro">
+
+      <p class="buddy-landing-kicker">
+        A NEW VOICE. AN ANCIENT CULTURE.
+      </p>
+
+      <h1 class="buddy-landing-headline">
+        THE CULTURE HAS NEVER HAD A FACE.
+        <span>UNTIL NOW.</span>
+      </h1>
+
+      <div class="buddy-landing-brand">
+        <strong>Buddy Smokes™</strong>
+        &amp; The Cannabis Campaign™
+      </div>
+
+      <p class="buddy-landing-tagline">
+        All Buds, No Bullshit.
+      </p>
+
+    </div>
+
+    <img
+      class="buddy-landing-image"
+      src="assets/images/buddy-landing.png"
+      alt="Buddy Smokes seated backstage at a concert">
+
+    <div class="buddy-age-confirmation">
+
+      <h2 id="buddy-age-title">
+        ARE YOU 21 OR OLDER?
+      </h2>
+
+      <p class="buddy-age-description">
+        This website contains adult-oriented cannabis
+        culture and entertainment content.
+      </p>
+
+      <div class="buddy-age-buttons">
+
+        <button type="button" id="buddy-age-yes">
+          YES, ENTER SITE
+        </button>
+
+        <button type="button" id="buddy-age-no">
+          NO, EXIT
+        </button>
+
+      </div>
+
+      <p class="buddy-landing-disclaimer">
+        Entertainment &amp; Cultural Commentary · No Cannabis Sales
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const gate = document.getElementById("buddy-age-gate");
+
+  function unlockSite() {
+    root.classList.remove("buddy-age-locked");
+
+    Array.from(document.body.children).forEach(function (element) {
+      if (element.dataset.ageGateLocked === "true") {
+        element.inert = false;
+        delete element.dataset.ageGateLocked;
+      }
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("buddy-age-yes")
+    .addEventListener("click", function () {
+      try {
+        localStorage.setItem(
+          "buddy-age-approved-until",
+          String(Date.now() + 30 * 24 * 60 * 60 * 1000)
+        );
+      } catch (error) {}
+
+      unlockSite();
+    });
+
+  document.getElementById("buddy-age-no")
+    .addEventListener("click", function () {
+      try {
+        localStorage.removeItem("buddy-age-approved-until");
+      } catch (error) {}
+
+      window.location.replace("https://www.google.com/");
+    });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (root.classList.contains("buddy-age-locked")) {
+      Array.from(document.body.children).forEach(function (element) {
+        if (element !== gate && element.tagName !== "SCRIPT" && !element.inert) {
+          element.inert = true;
+          element.dataset.ageGateLocked = "true";
+        }
+      });
+
+      document.getElementById("buddy-age-yes").focus({
+        preventScroll: true
+      });
+    }
+  });
+})();
+</script>
+
+<!-- END LANDING PAGE — 21+ AGE GATE -->
+
 
   <header>
 <div class="mobile-landing-brand">
