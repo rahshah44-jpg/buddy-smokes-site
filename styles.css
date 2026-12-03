@@ -6917,3 +6917,191 @@ body::after {
 #characters .lower-heading-line {
   background: rgba(0, 0, 0, 0.40) !important;
 }
+
+
+/* =========================================================
+   LANDING PAGE — 21+ AGE GATE
+   ========================================================= */
+
+html.buddy-age-locked,
+html.buddy-age-locked body {
+  overflow: hidden !important;
+}
+
+#buddy-age-gate {
+  display: none;
+}
+
+html.buddy-age-locked #buddy-age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1511;
+  color: #f3eed8;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.buddy-landing-panel {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.buddy-landing-intro {
+  text-align: left;
+  padding: 0 20px 18px;
+}
+
+.buddy-landing-kicker {
+  color: #dcb04d;
+  font-size: clamp(11px, 1.3vw, 18px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.buddy-landing-headline {
+  color: #f3eed8;
+  font-size: clamp(19px, 2.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.buddy-landing-headline span {
+  color: #dcb04d;
+}
+
+.buddy-landing-brand {
+  text-align: center;
+  font-size: clamp(16px, 2vw, 27px);
+  margin-top: 20px;
+}
+
+.buddy-landing-tagline {
+  color: #dcb04d;
+  font-style: italic;
+  font-size: clamp(14px, 1.8vw, 24px);
+  text-align: right;
+  margin-top: 8px;
+  padding-right: 7%;
+}
+
+.buddy-landing-image {
+  display: block;
+  width: 100%;
+  max-height: 49dvh;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.buddy-age-confirmation {
+  padding: 18px 10px 4px;
+  text-align: center;
+}
+
+.buddy-age-confirmation h2 {
+  color: #f3eed8;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.buddy-age-description {
+  color: #f3eed8;
+  font-size: clamp(12px, 1.5vw, 18px);
+  margin-bottom: 18px;
+}
+
+.buddy-age-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+#buddy-age-yes,
+#buddy-age-no {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(13px, 1.5vw, 20px);
+  font-weight: 800;
+  padding: 14px 26px;
+  border: 2px solid #dcb04d;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#buddy-age-yes {
+  background: #dcb04d;
+  color: #080b08;
+}
+
+#buddy-age-no {
+  background: transparent;
+  color: #f3eed8;
+}
+
+#buddy-age-yes:hover {
+  background: #efc76b;
+}
+
+#buddy-age-no:hover {
+  background: rgba(220, 176, 77, 0.12);
+}
+
+#buddy-age-gate button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.buddy-landing-disclaimer {
+  color: #f3eed8;
+  font-size: clamp(11px, 1.3vw, 16px);
+  margin-top: 18px;
+}
+
+/* MOBILE LANDING PAGE */
+
+@media (max-width: 720px) {
+
+  html.buddy-age-locked #buddy-age-gate {
+    padding: 12px;
+  }
+
+  .buddy-landing-intro {
+    padding: 0 4px 16px;
+  }
+
+  .buddy-landing-brand {
+    margin-top: 16px;
+  }
+
+  .buddy-landing-tagline {
+    padding-right: 0;
+  }
+
+  .buddy-landing-image {
+    width: 100%;
+    max-height: none;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .buddy-age-buttons {
+    gap: 10px;
+  }
+
+  #buddy-age-yes,
+  #buddy-age-no {
+    padding: 13px 16px;
+  }
+
+}
+
