@@ -7204,3 +7204,46 @@ html.buddy-age-locked #buddy-age-gate {
   }
 
 }
+/* =========================================================
+   PHASE 2 — MAIN WEBSITE COLOR REFINEMENT
+   ========================================================= */
+
+/* WHITE WEBSITE BACKGROUND */
+
+body {
+  background: #ffffff !important;
+}
+
+body::before,
+body::after {
+  background: none !important;
+}
+
+/* TURQUOISE NAVIGATION BAR */
+
+body > header {
+  background: #008b95 !important;
+  border: 2px solid #363636 !important;
+  border-radius: 12px !important;
+}
+
+/* WHITE NAVIGATION LETTERING */
+
+body > header .main-nav > a {
+  color: #ffffff !important;
+}
+
+/* SEARCH BAR — ROUNDED CORNERS */
+
+body > header .site-search {
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+/* TURQUOISE TOP STORY LABEL */
+
+#featured-video .top-story-label {
+  background: #008b95 !important;
+  color: #ffffff !important;
+  border: 1px solid #363636 !important;
+}
