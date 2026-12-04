@@ -7347,3 +7347,77 @@ html:not(.buddy-age-locked) {
   }
 
 }
+/* =========================================================
+   PHASE 2 — COMPACT MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+  .mobile-landing-brand {
+    display: none !important;
+  }
+
+  body > header {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  body > header .main-nav {
+    gap: 6px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body > header .main-nav > a {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+  }
+
+  body > header .site-search {
+    height: 44px !important;
+    min-height: 44px !important;
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  body > header .site-search input {
+    height: 100% !important;
+    font-size: 13px !important;
+  }
+
+  body > header .site-search button {
+    height: 42px !important;
+    width: 44px !important;
+    font-size: 17px !important;
+  }
+
+  main {
+    padding-top: 4px !important;
+  }
+
+  #featured-video {
+    margin-top: 4px !important;
+  }
+
+  #featured-video .featured-video-info {
+    padding: 12px !important;
+  }
+
+  #featured-video .featured-video-info h3 {
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+    margin: 8px 0 !important;
+  }
+
+  #featured-video .featured-video-info p {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 0 !important;
+  }
+
+}
