@@ -7247,3 +7247,103 @@ body > header .site-search {
   color: #ffffff !important;
   border: 1px solid #363636 !important;
 }
+/* =========================================================
+   PHASE 2 — HOMEPAGE HEADER REFINEMENT
+   ========================================================= */
+
+/* HIDE LARGE BUDDY LOGO — DESKTOP AND MOBILE */
+
+body > header .site-logo {
+  display: none !important;
+}
+
+/* PURE WHITE WEBSITE BACKGROUND */
+
+html:not(.buddy-age-locked) {
+  background: #ffffff !important;
+}
+
+/* DESKTOP NAVIGATION */
+
+@media (min-width: 721px) {
+
+  body > header {
+    padding: 0 22px !important;
+    margin-top: 24px !important;
+  }
+
+  body > header .main-nav {
+    justify-content: center !important;
+  }
+
+}
+
+/* MOBILE HOMEPAGE REFINEMENT */
+
+@media (max-width: 720px) {
+
+  /* BLACK BRAND LETTERING */
+
+  .mobile-landing-brand {
+    color: #000000 !important;
+    font-size: clamp(24px, 7vw, 36px) !important;
+    margin: 18px auto 20px !important;
+  }
+
+  .mobile-brand-tm {
+    color: #000000 !important;
+  }
+
+  /* TURQUOISE NAVIGATION BUTTONS */
+
+  body > header .main-nav > a {
+    background: #008b95 !important;
+    color: #ffffff !important;
+    border: 1px solid #363636 !important;
+    border-radius: 8px !important;
+    min-height: 46px !important;
+  }
+
+  /* KEEP SEARCH COLORS */
+
+  body > header .site-search {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+  }
+
+  /* TOP STORY DESCRIPTION ABOVE VIDEO */
+
+  #featured-video {
+    display: flex !important;
+    flex-direction: column !important;
+    order: 5 !important;
+  }
+
+  #featured-video .featured-video-info {
+    order: 1 !important;
+    padding: 18px !important;
+  }
+
+  #featured-video .featured-media {
+    order: 2 !important;
+  }
+
+  /* CULTURE TITLE BELOW TOP STORY */
+
+  .culture-title {
+    order: 5 !important;
+    min-height: 40px !important;
+    margin: 0 auto 12px !important;
+  }
+
+  /* SWEET BLOSSOM BELOW CULTURE TITLE */
+
+  #sweet-blossom-premiere {
+    order: 6 !important;
+  }
+
+  #audience-reactions {
+    order: 6 !important;
+  }
+
+}
