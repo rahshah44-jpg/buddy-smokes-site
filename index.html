@@ -2290,7 +2290,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
           if (item.articleLink) {
             stopArchiveVideo();
-            item.articleLink.click();
+window.archiveArticleReturn = button;
+item.articleLink.click();
           } else {
             playArchiveVideo(item.media, item.title);
           }
@@ -5067,7 +5068,8 @@ sweetBlossomPlayer.muted = false;
     function closeArticle() {
         articleOverlay.hidden = true;
         document.body.classList.remove("bio-open");
-        articleButton.focus();
+(window.archiveArticleReturn || articleButton).focus();
+window.archiveArticleReturn = null;
     }
 
     articleButton.addEventListener("click", function (event) {
@@ -5101,7 +5103,8 @@ sweetBlossomPlayer.muted = false;
     function closeNoidArticle() {
         noidArticleOverlay.hidden = true;
         document.body.classList.remove("bio-open");
-        noidArticleButton.focus();
+(window.archiveArticleReturn || noidArticleButton).focus();
+window.archiveArticleReturn = null;
     }
 
     noidArticleButton.addEventListener("click", function (event) {
@@ -5135,7 +5138,8 @@ sweetBlossomPlayer.muted = false;
     function closeLegalizationBrokenArticle() {
         legalizationBrokenOverlay.hidden = true;
         document.body.classList.remove("bio-open");
-        legalizationBrokenButton.focus();
+(window.archiveArticleReturn || legalizationBrokenButton).focus();
+window.archiveArticleReturn = null;
     }
 
     legalizationBrokenButton.addEventListener("click", function (event) {
