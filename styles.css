@@ -7544,18 +7544,30 @@ main > #archive .archive-footer {
 
 @media (max-width: 720px) {
 
+  #podcast {
+    order: 8 !important;
+  }
+
   main > #archive {
     order: 9 !important;
     width: 96% !important;
     margin: 0 auto 22px !important;
   }
 
-  #interviews {
-    order: 8 !important;
-  }
-
   #culture-banner {
     order: 10 !important;
+  }
+
+  #latest {
+    order: 11 !important;
+  }
+
+  #interviews {
+    order: 12 !important;
+  }
+
+  #characters {
+    order: 13 !important;
   }
 
 }
