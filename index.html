@@ -13,7 +13,7 @@
     content="Buddy Smokes and The Resin Team — music, interviews, cannabis culture and original entertainment."
   >
 
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=52">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -2116,6 +2116,275 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 
 </aside>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ARCHIVE FUNCTIONALITY */
+
+  const archive = document.getElementById("archive");
+  const player = document.getElementById("archive-new-player");
+  const toggle = document.getElementById("archive-new-toggle");
+  const menu = document.getElementById("archive-new-menu");
+  const results = document.getElementById("archive-new-results");
+
+  if (archive && player && toggle && menu && results) {
+
+    const library = [
+      {
+        title: "Who Is Buddy Smokes?™",
+        category: "videos",
+        media: "0gkmqf2f25"
+      },
+      {
+        title: "The Cannabis Campaign",
+        category: "videos",
+        media: "sby7c4l2dy"
+      },
+      {
+        title: "A Close-Up with Buddy Smokes",
+        category: "videos",
+        media: "wkthxdbzml"
+      },
+      {
+        title: "Sweet Blossom — Dream ft. Sour Diesel",
+        category: "music",
+        media: "hloky4vyc7"
+      },
+      {
+        title: "All Buds, No Bullshit™ — Podcast Trailer",
+        category: "podcasts",
+        media: "9jkfadh9mi"
+      }
+    ];
+
+    document.querySelectorAll("#latest .culture-article")
+      .forEach(function (article) {
+
+        const title = article.querySelector("h2");
+        const link = article.querySelector("[data-article]");
+
+        if (title && link) {
+          library.push({
+            title: title.textContent.trim(),
+            category: "articles",
+            articleLink: link
+          });
+        }
+
+      });
+
+    const welcome = player.innerHTML;
+
+    function stopArchiveVideo() {
+
+      const current = player.querySelector("wistia-player");
+
+      if (current && typeof current.pause === "function") {
+        current.pause();
+      }
+
+    }
+
+    function playArchiveVideo(media, title) {
+
+      stopArchiveVideo();
+      player.replaceChildren();
+      player.classList.add("is-active");
+
+      const heading = document.createElement("div");
+      heading.className = "archive-playing-heading";
+
+      const label = document.createElement("span");
+      label.textContent = title;
+
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "archive-new-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close Archive video");
+
+      close.addEventListener("click", function () {
+        stopArchiveVideo();
+        player.innerHTML = welcome;
+        player.classList.remove("is-active");
+      });
+
+      heading.append(label, close);
+
+      const video = document.createElement("wistia-player");
+
+      video.setAttribute("media-id", media);
+      video.setAttribute("aspect", "1.7777777777777777");
+      video.setAttribute("end-video-behavior", "reset");
+
+      video.addEventListener("api-ready", function () {
+
+        if (typeof video.play === "function") {
+          video.play();
+        }
+
+      }, { once: true });
+
+      player.append(heading, video);
+
+      if (window.matchMedia("(max-width: 720px)").matches) {
+        player.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+    }
+
+    archive.querySelectorAll(".archive-new-card[data-media]")
+      .forEach(function (card) {
+
+        card.addEventListener("click", function () {
+
+          playArchiveVideo(
+            card.dataset.media,
+            card.querySelector("h4").textContent
+          );
+
+        });
+
+      });
+
+    function renderArchive(category) {
+
+      results.replaceChildren();
+
+      const filtered = library.filter(function (item) {
+        return category === "all" || item.category === category;
+      });
+
+      if (!filtered.length) {
+
+        const message = document.createElement("p");
+        message.className = "archive-empty-message";
+        message.textContent = "No published content in this category yet.";
+        results.appendChild(message);
+        return;
+
+      }
+
+      filtered.forEach(function (item) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "archive-library-entry";
+
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+
+        const label = document.createElement("span");
+
+        label.textContent = item.category === "articles"
+          ? "READ ARTICLE"
+          : "WATCH VIDEO";
+
+        button.append(title, label);
+
+        button.addEventListener("click", function () {
+
+          if (item.articleLink) {
+            stopArchiveVideo();
+            item.articleLink.click();
+          } else {
+            playArchiveVideo(item.media, item.title);
+          }
+
+        });
+
+        results.appendChild(button);
+
+      });
+
+    }
+
+    toggle.addEventListener("click", function () {
+
+      menu.hidden = !menu.hidden;
+
+      toggle.setAttribute(
+        "aria-expanded",
+        String(!menu.hidden)
+      );
+
+      toggle.textContent = menu.hidden
+        ? "VIEW ALL ARCHIVE ▾"
+        : "CLOSE ARCHIVE ▴";
+
+    });
+
+    archive.querySelectorAll("[data-category]")
+      .forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+          archive.querySelectorAll("[data-category]")
+            .forEach(function (other) {
+              other.classList.remove("is-selected");
+            });
+
+          button.classList.add("is-selected");
+
+          renderArchive(button.dataset.category);
+
+        });
+
+      });
+
+    const allButton = archive.querySelector('[data-category="all"]');
+
+    if (allButton) {
+      allButton.classList.add("is-selected");
+    }
+
+    renderArchive("all");
+
+    const oldArchive = document.getElementById("archive-viewall-panel");
+
+    if (oldArchive) {
+      oldArchive.hidden = true;
+      oldArchive.replaceChildren();
+    }
+
+  }
+
+  /* RELOCATE FOUR EXISTING ADVERTISEMENT PANELS */
+
+  const ads = Array.from(
+    document.querySelectorAll("#sidebar .advertisement-panel")
+  );
+
+  if (archive && ads.length) {
+
+    const adSection = document.createElement("section");
+    adSection.id = "homepage-advertisements";
+
+    ads.forEach(function (ad) {
+
+      ad.classList.remove("advertisement-panel-small");
+      adSection.appendChild(ad);
+
+    });
+
+    archive.after(adSection);
+
+  }
+
+  /* REMOVE SIDEBAR BUSINESS INQUIRIES */
+
+  const business = document.querySelector("#sidebar .business-panel");
+
+  if (business) {
+    business.hidden = true;
+  }
+
+});
+</script>    
 <!-- =======================================================
      ANCIENT ROOTS
      ======================================================= -->
