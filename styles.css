@@ -7487,3 +7487,75 @@ html:not(.buddy-age-locked) {
   }
 
 }
+/* =========================================================
+   PHASE 2B — ARCHIVE RELOCATION
+   ========================================================= */
+
+/* DESKTOP — REMOVE EMPTY ARCHIVE COLUMN */
+
+@media (min-width: 1051px) {
+
+  .homepage-layout {
+    grid-template-columns: 255px minmax(0, 1fr) 275px !important;
+  }
+
+  .hero-center-column {
+    grid-column: 2 !important;
+  }
+
+  #sidebar {
+    grid-column: 3 !important;
+  }
+
+}
+
+/* TABLET */
+
+@media (min-width: 721px) and (max-width: 1050px) {
+
+  .homepage-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-center-column,
+  #sidebar {
+    grid-column: 1 !important;
+  }
+
+}
+
+/* RELOCATED ARCHIVE */
+
+main > #archive {
+  width: 96% !important;
+  max-width: 1200px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 28px auto !important;
+  box-sizing: border-box !important;
+}
+
+main > #archive .archive-footer {
+  min-height: 0 !important;
+  padding: 12px !important;
+}
+
+/* MOBILE SECTION ORDER */
+
+@media (max-width: 720px) {
+
+  main > #archive {
+    order: 9 !important;
+    width: 96% !important;
+    margin: 0 auto 22px !important;
+  }
+
+  #interviews {
+    order: 8 !important;
+  }
+
+  #culture-banner {
+    order: 10 !important;
+  }
+
+}
