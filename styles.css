@@ -8164,3 +8164,199 @@ main > #archive {
   }
 
 }
+/* =========================================================
+   FINAL TURQUOISE COLOR AND ROUNDED CORNER REFINEMENTS
+   ========================================================= */
+
+/* TURQUOISE BUTTONS AND WHITE LETTERING */
+
+#watch-sweet-blossom,
+#join-conversation-button,
+#view-reactions-button,
+#join-from-reactions-button,
+#subscribe-button,
+.podcast-new-label,
+.view-podcasts,
+.character-bio-button {
+  background: #008b95 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #363636 !important;
+  border-radius: 5px !important;
+}
+
+/* MATCH BUTTON HOVER COLORS */
+
+#watch-sweet-blossom:hover,
+#join-conversation-button:hover,
+#view-reactions-button:hover,
+#join-from-reactions-button:hover,
+#subscribe-button:hover,
+.view-podcasts:hover,
+.character-bio-button:hover {
+  background: #006f78 !important;
+  color: #ffffff !important;
+}
+
+/* AUDIENCE REACTION PROFILE ICONS */
+
+.reaction-avatar {
+  background: #008b95 !important;
+  color: #ffffff !important;
+  border: 1px solid #363636 !important;
+}
+
+.reaction-avatar i,
+.reaction-avatar svg {
+  color: #ffffff !important;
+}
+
+/* ARUC TURQUOISE FADE */
+
+#culture-banner {
+  background-image:
+    radial-gradient(
+      ellipse at left center,
+      rgba(0, 139, 149, 0.40),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at right center,
+      rgba(0, 139, 149, 0.40),
+      transparent 25%
+    ) !important;
+}
+
+/* REMOVE INTERVIEW ROOM AND ARUC VIEW ALL BUTTONS */
+
+#interviews .section-view-all,
+#culture-banner .section-view-all {
+  display: none !important;
+}
+
+/* ROUNDED CORNERS — LOWER WEBSITE SECTIONS */
+
+#interviews,
+#interviews .lower-media-card,
+#culture-banner,
+#latest,
+#latest .culture-article,
+#characters,
+#characters .character-card,
+#archive,
+#archive-new-player,
+#archive .archive-new-card,
+#homepage-advertisements,
+#homepage-advertisements .advertisement-panel,
+.closing-row,
+.closing-row #about,
+.closing-row #culture,
+body > footer {
+  border-radius: 12px !important;
+}
+
+/* ROUNDED IMAGE CORNERS */
+
+#interviews .lower-media-placeholder,
+#interviews .lower-media-placeholder img,
+#latest .culture-article img,
+#characters .character-image-placeholder,
+#characters .character-image-placeholder img,
+#archive .archive-new-card img {
+  border-radius: 10px !important;
+}
+/* =========================================================
+   COMBINED MOBILE STUDIO AND MISSION STATEMENT
+   ========================================================= */
+
+.mobile-combined-closing {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+
+  body .closing-row > #about,
+  body .closing-row > #culture {
+    display: none !important;
+  }
+
+  .closing-row {
+    min-height: 0 !important;
+    gap: 0 !important;
+  }
+
+  .mobile-combined-closing {
+    display: block !important;
+    width: 100% !important;
+    background: #403f39 !important;
+    border: 1px solid #363636 !important;
+    border-radius: 12px !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    color: #ffffff !important;
+  }
+
+  .mobile-combined-closing h2 {
+    font-size: 25px !important;
+    margin: 5px 0 12px !important;
+    color: #ffffff !important;
+  }
+
+  .mobile-combined-closing .combined-label {
+    font-size: 11px !important;
+    letter-spacing: 2px !important;
+    color: #ffffff !important;
+  }
+
+  .mobile-combined-closing summary {
+    display: block !important;
+    width: 140px !important;
+    margin: 15px auto 0 !important;
+    padding: 9px 12px !important;
+    background: #008b95 !important;
+    color: #ffffff !important;
+    border: 1px solid #363636 !important;
+    border-radius: 5px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    list-style: none !important;
+    cursor: pointer !important;
+  }
+
+  .mobile-combined-closing summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-combined-closing details[open] .combined-read {
+    display: none;
+  }
+
+  .mobile-combined-closing details:not([open]) .combined-close {
+    display: none;
+  }
+
+  .combined-statement-content {
+    padding-top: 18px !important;
+    text-align: left !important;
+  }
+
+  .combined-statement-content h3 {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    margin: 12px 0 !important;
+  }
+
+  .combined-statement-content p {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  .combined-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    margin: 12px 0;
+  }
+
+}
