@@ -7451,3 +7451,39 @@ html:not(.buddy-age-locked) {
   }
 
 }
+/* =========================================================
+   MOBILE HOMEPAGE CONCERT BANNER
+   ========================================================= */
+
+.mobile-homepage-banner {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+
+  .mobile-homepage-banner {
+    display: block !important;
+    order: 2 !important;
+    width: 96% !important;
+    max-width: 480px !important;
+    margin: 0 auto 8px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-homepage-banner img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  body > header .main-nav {
+    order: 3 !important;
+  }
+
+  #featured-video {
+    order: 4 !important;
+  }
+
+}
