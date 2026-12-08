@@ -13,7 +13,7 @@
     content="Buddy Smokes and The Resin Team — music, interviews, cannabis culture and original entertainment."
   >
 
-<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="styles.css?v=55">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -3010,7 +3010,7 @@ item.articleLink.click();
 
     <a href="#">Home</a>
 
-    <a href="#about">About</a>
+<a href="#creator-bio-dialog" id="creator-bio-launch">About the Creator</a>
 
 <a href="#" data-legal-overlay="contact-overlay">Contact</a>
 
@@ -5517,6 +5517,156 @@ window.archiveArticleReturn = null;
         }
     });
 })();
+</script> 
+<!-- =======================================================
+     ABOUT THE CREATOR - BIOGRAPHY POPOVER
+     ======================================================= -->
+
+<dialog id="creator-bio-dialog"
+        aria-labelledby="creator-bio-title">
+
+  <div class="creator-bio-content">
+
+    <button type="button"
+            id="creator-bio-close"
+            aria-label="Close creator biography">
+      &times;
+    </button>
+
+    <span class="creator-bio-studio">
+      MY STORY PICTURES, LLC
+    </span>
+
+    <h2 id="creator-bio-title">
+      BEHIND THE CHARACTERS
+    </h2>
+
+    <div class="creator-bio-line"></div>
+
+    <h3>Rahshah Vincent</h3>
+
+    <p class="creator-bio-subtitle">
+      Founder | Creator | Independent Filmmaker
+    </p>
+
+    <p>
+      Rahshah Vincent's journey into the entertainment industry began without formal media training, but with a determination to turn every professional experience into an education. From his early days as an actor with the Jelly Bean Theatre Company to working behind the scenes on music videos, he developed an understanding of entertainment through firsthand experience.
+    </p>
+
+    <p>
+      In 2001, Rahshah joined MTV's <em>Total Request Live</em> (TRL), eventually advancing into the network's Production Management Department and later MTV News. Over the course of his MTV career, he contributed to productions involving some of the most recognizable names in music and entertainment, while also working on national and international news coverage.
+    </p>
+
+    <p>
+      Over the years his production experience extended well beyond celebrity entertainment. From navigating the logistical challenges of interviewing Shyne inside Clinton Correctional Facility to supporting military-assisted transportation for MTV's <em>Diary: After the Tsunami</em>, Rahshah developed an appreciation for the complexities of bringing compelling stories to the screen.
+    </p>
+
+    <p>
+      Following his tenure at MTV, he expanded his professional experience through productions for BET, VH1 Soul, So So Def (Visionary Media), Turner South and major record labels, taking on responsibilities that included production coordination, producing and directing.
+    </p>
+
+    <div class="creator-bio-line"></div>
+
+    <h4>SELECTED PRODUCTION CREDITS</h4>
+
+    <ul class="creator-production-credits">
+
+      <li>MTV <em>Total Request Live</em></li>
+
+      <li>MTV Presents <em>Wannabees</em></li>
+
+      <li>MTV <em>All Eyes On: 50 Cent - The Massacre</em></li>
+
+      <li>MTV <em>All Eyes On: Beyoncé (25th Birthday)</em></li>
+
+      <li>MTV <em>You Hear It First</em></li>
+
+      <li>MTV VMA’s <em>Usher: Welcome to My Ride</em></li>
+
+      <li>MTV <em>Diary: After the Tsunami</em></li>
+
+      <li>BET <em>David Banner: Hurricane Katrina - Heal Da Hood</em></li>
+
+      <li>BET <em>Access Granted</em></li>
+
+      <li>Def Jam <em>Behind the Scenes with Ne-Yo</em></li>
+
+    </ul>
+
+    <div class="creator-bio-line"></div>
+
+    <p>
+      Today, as the founder of My Story Pictures, LLC, Rahshah is bringing his background in traditional entertainment production into an evolving creative landscape.
+    </p>
+
+    <p>
+      With Buddy Smokes™ &amp; The Cannabis Campaign™, he is combining AI technology with traditional filmmaking to develop original characters, music, animation, comedy, interviews and cultural commentary.
+    </p>
+
+    <p>
+      For Rahshah, artificial intelligence represents an expansion of the filmmaker's creative toolkit, not a replacement for the creative process. His approach remains rooted in storytelling, character development, production discipline and the belief that technology should serve the creative vision.
+    </p>
+
+    <p class="creator-bio-final">
+      Having spent years helping bring the creative visions of others to the screen, he is now bringing his own creativity to life.
+    </p>
+
+    <button type="button" id="creator-bio-bottom-close">
+      CLOSE
+    </button>
+
+  </div>
+
+</dialog>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const creatorLink = document.getElementById("creator-bio-launch");
+  const creatorDialog = document.getElementById("creator-bio-dialog");
+  const creatorClose = document.getElementById("creator-bio-close");
+  const creatorBottomClose = document.getElementById("creator-bio-bottom-close");
+
+  if (!creatorLink || !creatorDialog ||
+      !creatorClose || !creatorBottomClose) return;
+
+  let previousOverflow = "";
+
+  creatorLink.addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    if (creatorDialog.open) return;
+
+    previousOverflow = document.body.style.overflow;
+
+    creatorDialog.showModal();
+
+    document.body.style.overflow = "hidden";
+
+    creatorDialog.scrollTop = 0;
+
+    creatorClose.focus({ preventScroll: true });
+
+  });
+
+  creatorClose.addEventListener("click", function () {
+    creatorDialog.close();
+  });
+
+  creatorBottomClose.addEventListener("click", function () {
+    creatorDialog.close();
+  });
+
+  creatorDialog.addEventListener("close", function () {
+
+    document.body.style.overflow = previousOverflow;
+
+    creatorLink.focus({ preventScroll: true });
+
+  });
+
+});
 </script>  
 </body>
 </html>
