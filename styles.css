@@ -8376,3 +8376,203 @@ body > footer {
   background: #006f78 !important;
   color: #ffffff !important;
 }
+/* =========================================================
+   BEHIND THE CHARACTERS - CREATOR BIOGRAPHY
+   ========================================================= */
+
+#creator-bio-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(760px, 92vw) !important;
+  max-width: 92vw !important;
+  max-height: 86vh !important;
+  padding: 0 !important;
+  background: #403f39 !important;
+  color: #ffffff !important;
+  border: 2px solid #008b95 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 15px 60px rgba(0,0,0,0.55) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+}
+
+#creator-bio-dialog:not([open]) {
+  display: none !important;
+}
+
+#creator-bio-dialog[open] {
+  display: block !important;
+}
+
+#creator-bio-dialog::backdrop {
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(4px);
+}
+
+.creator-bio-content {
+  position: relative;
+  padding: 32px 36px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+#creator-bio-close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  background: #008b95 !important;
+  color: #ffffff !important;
+  border: 1px solid #363636 !important;
+  border-radius: 5px !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.creator-bio-studio {
+  display: block;
+  padding-right: 35px;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  margin-bottom: 10px !important;
+}
+
+#creator-bio-title {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif !important;
+  font-size: 42px !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 1px !important;
+  color: #ffffff !important;
+  margin: 0 0 14px !important;
+}
+
+.creator-bio-line {
+  height: 2px;
+  background: #008b95;
+  margin: 18px 0;
+}
+
+.creator-bio-content h3 {
+  font-size: 27px !important;
+  color: #ffffff !important;
+  margin: 0 0 6px !important;
+}
+
+.creator-bio-content .creator-bio-subtitle {
+  font-size: 13px !important;
+  font-style: italic;
+  color: #e5e1d4 !important;
+  margin-bottom: 24px !important;
+}
+
+.creator-bio-content p {
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  color: #ffffff !important;
+  margin: 0 0 18px !important;
+  text-align: left !important;
+}
+
+.creator-bio-content h4 {
+  font-size: 16px !important;
+  letter-spacing: 1px;
+  color: #ffffff !important;
+  margin: 0 0 15px !important;
+}
+
+.creator-production-credits {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.creator-production-credits li {
+  position: relative;
+  padding: 8px 0 8px 18px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.creator-production-credits li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 6px;
+  height: 6px;
+  background: #008b95;
+  border-radius: 50%;
+}
+
+.creator-bio-content .creator-bio-final {
+  font-style: italic;
+  font-weight: 600;
+  border-left: 3px solid #008b95;
+  padding: 8px 0 8px 15px !important;
+}
+
+#creator-bio-bottom-close {
+  display: block !important;
+  width: 140px !important;
+  margin: 24px auto 0 !important;
+  padding: 10px 16px !important;
+  background: #008b95 !important;
+  color: #ffffff !important;
+  border: 1px solid #363636 !important;
+  border-radius: 5px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+#creator-bio-close:hover,
+#creator-bio-bottom-close:hover {
+  background: #006f78 !important;
+}
+
+/* MOBILE CREATOR BIOGRAPHY */
+
+@media (max-width: 720px) {
+
+  #creator-bio-dialog {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 88vh !important;
+    border-radius: 12px !important;
+  }
+
+  .creator-bio-content {
+    padding: 26px 19px !important;
+  }
+
+  #creator-bio-title {
+    font-size: 31px !important;
+  }
+
+  .creator-bio-content h3 {
+    font-size: 23px !important;
+  }
+
+  .creator-bio-content .creator-bio-subtitle {
+    font-size: 11px !important;
+  }
+
+  .creator-bio-content p {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+
+  .creator-production-credits li {
+    font-size: 13px !important;
+  }
+
+}
