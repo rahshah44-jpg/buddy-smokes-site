@@ -5101,7 +5101,9 @@ sweetBlossomPlayer.muted = false;
     function openArticle() {
         articleOverlay.hidden = false;
         document.body.classList.add("bio-open");
-        articleClose.focus();
+articleClose.focus({ preventScroll: true });
+articleOverlay.scrollTop = 0;
+articleOverlay.querySelector(".article-story-popover").scrollTop = 0;
     }
 
     function closeArticle() {
@@ -5136,7 +5138,9 @@ window.archiveArticleReturn = null;
     function openNoidArticle() {
         noidArticleOverlay.hidden = false;
         document.body.classList.add("bio-open");
-        noidArticleClose.focus();
+noidArticleClose.focus({ preventScroll: true });
+noidArticleOverlay.scrollTop = 0;
+noidArticleOverlay.querySelector(".article-story-popover").scrollTop = 0;
     }
 
     function closeNoidArticle() {
@@ -5171,7 +5175,9 @@ window.archiveArticleReturn = null;
     function openLegalizationBrokenArticle() {
         legalizationBrokenOverlay.hidden = false;
         document.body.classList.add("bio-open");
-        legalizationBrokenClose.focus();
+legalizationBrokenClose.focus({ preventScroll: true });
+legalizationBrokenOverlay.scrollTop = 0;
+legalizationBrokenOverlay.querySelector(".article-story-popover").scrollTop = 0;        legalizationBrokenClose.focus();
     }
 
     function closeLegalizationBrokenArticle() {
