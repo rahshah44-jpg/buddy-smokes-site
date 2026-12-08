@@ -7923,3 +7923,137 @@ main > #archive {
   }
 
 }
+/* =========================================================
+   FINAL HOMEPAGE SECTION ORDER
+   ========================================================= */
+
+/* DESKTOP — CONNECT STAY CONNECTED TO AUDIENCE REACTIONS */
+
+@media (min-width: 721px) {
+
+  .hero-center-column > .stay-connected {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 18px 22px !important;
+    box-sizing: border-box !important;
+    background: #403f39 !important;
+    border: 2px solid #363636 !important;
+    color: #f3eed8 !important;
+  }
+
+  .hero-center-column > .stay-connected h3 {
+    color: #f3eed8 !important;
+    margin: 0 0 8px !important;
+  }
+
+  .hero-center-column > .stay-connected p {
+    color: #e5e1d4 !important;
+  }
+
+  .hero-center-column {
+    row-gap: 0 !important;
+  }
+
+  .hero-center-column > .stay-connected
+  .subscribe-form {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+}
+
+/* MOBILE — FINAL SECTION ORDER */
+
+@media (max-width: 720px) {
+
+  #podcast {
+    order: 8 !important;
+  }
+
+  #interviews {
+    order: 9 !important;
+  }
+
+  #culture-banner {
+    order: 10 !important;
+  }
+
+  #latest {
+    order: 11 !important;
+  }
+
+  #characters {
+    order: 12 !important;
+  }
+
+  main > #archive {
+    order: 13 !important;
+  }
+
+}
+
+/* ARCHIVE FUNCTIONAL CONTENT LIBRARY */
+
+#archive-new-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 4px 0 10px;
+}
+
+#archive .archive-library-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: #403f39;
+  color: #ffffff;
+  border: 1px solid #363636;
+  border-radius: 5px;
+  text-align: left;
+  text-transform: none !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.archive-library-entry strong {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.archive-library-entry span {
+  color: #ffffff;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.archive-empty-message {
+  color: #363636;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.archive-playing-heading {
+  padding: 12px;
+  background: #403f39;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#archive-new-player.is-active wistia-player {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+}
+
+#archive-new-player.is-active {
+  height: auto !important;
+  min-height: 0 !important;
+}
