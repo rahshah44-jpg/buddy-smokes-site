@@ -8576,3 +8576,81 @@ body > footer {
   }
 
 }
+/* =========================================================
+   CREATOR BIOGRAPHY - DESKTOP POPOVER CORRECTION
+   ========================================================= */
+
+@media (min-width: 721px) {
+
+  body #creator-bio-dialog[open] {
+    display: block !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 760px !important;
+    max-width: 90vw !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #403f39 !important;
+    color: #ffffff !important;
+    border: 2px solid #008b95 !important;
+    border-radius: 14px !important;
+    overflow-y: auto !important;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.55) !important;
+    box-sizing: border-box !important;
+  }
+
+  body #creator-bio-dialog::backdrop {
+    background: rgba(0,0,0,0.78) !important;
+    backdrop-filter: blur(4px);
+  }
+
+  #creator-bio-dialog .creator-bio-content {
+    position: relative !important;
+    padding: 32px 36px !important;
+    text-align: left !important;
+    color: #ffffff !important;
+  }
+
+  #creator-bio-dialog h2,
+  #creator-bio-dialog h3,
+  #creator-bio-dialog h4,
+  #creator-bio-dialog p,
+  #creator-bio-dialog li,
+  #creator-bio-dialog span {
+    color: #ffffff !important;
+  }
+
+  #creator-bio-dialog #creator-bio-close {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    width: 34px !important;
+    height: 34px !important;
+    background: #008b95 !important;
+    color: #ffffff !important;
+    border: 1px solid #363636 !important;
+    border-radius: 5px !important;
+    font-size: 25px !important;
+    cursor: pointer !important;
+  }
+
+  #creator-bio-dialog #creator-bio-bottom-close {
+    display: block !important;
+    width: 140px !important;
+    margin: 24px auto 0 !important;
+    padding: 10px 16px !important;
+    background: #008b95 !important;
+    color: #ffffff !important;
+    border: 1px solid #363636 !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+  }
+
+}
