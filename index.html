@@ -13,7 +13,7 @@
     content="Buddy Smokes and The Resin Team — music, interviews, cannabis culture and original entertainment."
   >
 
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -1691,24 +1691,47 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
   });  
 })();
 </script>
- <script>
+<script>
 document.addEventListener("DOMContentLoaded", function () {
+
   const archive = document.getElementById("archive");
   const podcast = document.getElementById("podcast");
   const culture = document.getElementById("culture-banner");
   const articles = document.getElementById("latest");
   const interviews = document.getElementById("interviews");
   const characters = document.getElementById("characters");
+  const reactions = document.getElementById("audience-reactions");
+  const stayConnected = document.querySelector(".sidebar-panel.stay-connected");
+  const sidebar = document.getElementById("sidebar");
 
   if (archive && podcast && culture && articles && interviews && characters) {
-    podcast.after(archive);
-    archive.after(culture);
+    podcast.after(interviews);
+    interviews.after(culture);
     culture.after(articles);
-    articles.after(interviews);
-    interviews.after(characters);
+    articles.after(characters);
+    characters.after(archive);
   }
+
+  const mobileLayout = window.matchMedia("(max-width: 720px)");
+
+  function positionStayConnected() {
+
+    if (!reactions || !stayConnected || !sidebar) return;
+
+    if (mobileLayout.matches) {
+      sidebar.prepend(stayConnected);
+    } else {
+      reactions.after(stayConnected);
+    }
+
+  }
+
+  positionStayConnected();
+
+  mobileLayout.addEventListener("change", positionStayConnected);
+
 });
-</script>   
+</script> 
 <!-- =======================================================
      INTERVIEW ROOM
      ======================================================= -->
