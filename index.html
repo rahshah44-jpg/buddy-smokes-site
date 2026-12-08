@@ -2002,126 +2002,95 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>  
 </section>
 
-        <aside id="archive">
-          <h3>THE ARCHIVE</h3>
+<aside id="archive">
 
-<div class="archive-list">
+  <div class="archive-new-layout">
 
-  <div class="archive-item">
-  <span class="archive-number">1</span>
+    <div class="archive-recent">
 
-<div class="archive-text">
-<h4>Who Is Buddy Smokes?™</h4>
-<p>Meet the voice behind the music and the stories.</p>
-</div>
+      <h3 class="archive-new-heading">THE ARCHIVE</h3>
 
-<button
-  type="button"
-  class="archive-thumb archive-wistia-launch"
-  id="archive-wistia-launch-1"
-  aria-label="Play Buddy Smokes Archive video">
+      <div class="archive-recent-grid">
 
-  <img
-src="assets/images/Buddy%20Smokes%20-Thumbnail%20-%20Text.png"
-    alt="Buddy Smokes & The Cannabis Campaign">
+        <button type="button"
+          class="archive-new-card"
+          data-media="0gkmqf2f25">
 
-  <span>▶</span>
+          <div class="archive-new-thumbnail">
+            <img
+              src="assets/images/Buddy%20Smokes%20-Thumbnail%20-%20Text.png"
+              alt="Who Is Buddy Smokes">
+            <span class="archive-new-play">▶</span>
+          </div>
 
-</button>
+          <div class="archive-new-description">
+            <h4>Who Is Buddy Smokes?™</h4>
+            <p>Meet the voice behind the music and the stories.</p>
+          </div>
 
-</div>
+        </button>
 
-  <a href="#" class="archive-item">
-<span class="archive-number">2</span>
+        <button type="button"
+          class="archive-new-card"
+          data-media="sby7c4l2dy">
 
-<div class="archive-text">
-<h4>The Cannabis Campaign</h4>
-<p>Buddy opens a conversation about cannabis, the assumptions around it, and the stories worth hearing.</p>
-</div>
+          <div class="archive-new-thumbnail">
+            <img
+              src="assets/images/Record%20Player%20-%20Thumbnail%202.png"
+              alt="The Cannabis Campaign">
+            <span class="archive-new-play">▶</span>
+          </div>
 
-<div class="archive-thumb archive-static-thumb">
+          <div class="archive-new-description">
+            <h4>The Cannabis Campaign</h4>
+            <p>A conversation about cannabis and culture.</p>
+          </div>
 
-  <img
-src="assets/images/Record%20Player%20-%20Thumbnail%202.png"
-    alt="Buddy Smokes Archive 2">
+        </button>
 
-  <span>▶</span>
+      </div>
 
-</div> 
-  </a>
+    </div>
 
-  <a href="#" class="archive-item">
-<span class="archive-number">3</span>
+    <div class="archive-new-library">
 
-<div class="archive-text">
-<h4>The Buddy Smokes Podcast Show</h4>
-<p>Music, laughter, and conversations that keep the door open.</p>
-</div>
+      <button type="button"
+        id="archive-new-toggle"
+        aria-expanded="false"
+        aria-controls="archive-new-menu">
+        VIEW ALL ARCHIVE ▾
+      </button>
 
-<div class="archive-thumb archive-static-thumb">
+      <div id="archive-new-menu" hidden>
 
-  <img
-src="assets/images/Buddy%20Smokes%20Podcast%20-%20Thumbnail.png"   
-    alt="Buddy Smokes Archive 3">
+        <div class="archive-new-categories">
 
-  <span>▶</span>
+          <button type="button" data-category="all">ALL</button>
+          <button type="button" data-category="videos">VIDEOS</button>
+          <button type="button" data-category="articles">ARTICLES</button>
+          <button type="button" data-category="interviews">INTERVIEWS</button>
+          <button type="button" data-category="music">MUSIC</button>
+          <button type="button" data-category="podcasts">PODCASTS</button>
 
-</div>
-  </a>
+        </div>
 
+        <div id="archive-new-results"></div>
 
-  <a href="#" class="archive-item">
-<span class="archive-number">4</span>
+      </div>
 
-<div class="archive-text">
-<h4>A Close-Up with Buddy Smokes</h4>
-<p>Get closer to the character behind the smoke.</p>
-</div>
+      <div id="archive-new-player">
 
-<div class="archive-thumb archive-static-thumb">
+        <div class="archive-player-welcome">
+          <span>▶</span>
+          <h3>EXPLORE THE ARCHIVE</h3>
+          <p>Select content to watch, read or listen.</p>
+        </div>
 
-  <img
-src="assets/images/Buddy%20Smokes%20Close%20up%20-%20Thumbnail.png"
-    alt="Buddy Smokes Archive 4">
+      </div>
 
-  <span>▶</span>
+    </div>
 
-</div>
-  </a>
-
-
-  <a href="#" class="archive-item">
-<span class="archive-number">5</span>
-
-<div class="archive-text">
-<h4>The Creator</h4>
-<p>Explore the creative spark and the idea that brought Buddy Smokes to life.</p>
-</div>
-
-<div class="archive-thumb archive-static-thumb">
-
-  <img
-    src="assets/images/Archive-5.png"
-    alt="Buddy Smokes Archive 5">
-
-  <span>▶</span>
-
-</div>
-  </a>
-
-</div>
-
-<div class="archive-footer">
-
-<a
-  href="#"
-  class="archive-view-all"
-  id="archive-viewall-launch"
-  onclick="event.preventDefault(); document.getElementById('archive-viewall-panel').hidden = false; document.getElementById('featured-video').scrollIntoView({ behavior: 'smooth', block: 'start' });">
-  VIEW ALL ARCHIVE
-</a>
-
-</div>
+  </div>
 
 </aside>
 <!-- =======================================================
