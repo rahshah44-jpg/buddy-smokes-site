@@ -7813,3 +7813,113 @@ main > #archive {
   }
 
 }
+/* =========================================================
+   ARCHIVE — FINAL ALIGNMENT AND DESCRIPTION REFINEMENT
+   ========================================================= */
+
+/* DESCRIPTIONS — DESKTOP AND MOBILE */
+
+#archive .archive-new-description {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  padding: 8px !important;
+  text-align: left !important;
+}
+
+#archive .archive-new-description h4 {
+  text-align: left !important;
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+}
+
+#archive .archive-new-description p {
+  text-transform: none !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* DESKTOP ARCHIVE ALIGNMENT */
+
+@media (min-width: 721px) {
+
+  .archive-new-layout {
+    align-items: stretch !important;
+  }
+
+  .archive-recent,
+  .archive-new-library {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #archive .archive-new-heading,
+  #archive-new-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 10px !important;
+    margin: 0 0 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .archive-recent-grid {
+    grid-template-rows: repeat(2, 140px) !important;
+    gap: 8px !important;
+  }
+
+  .archive-new-card {
+    height: 140px !important;
+    min-height: 0 !important;
+    padding: 5px !important;
+    align-items: flex-start !important;
+  }
+
+  .archive-new-thumbnail {
+    height: 128px !important;
+    background: transparent !important;
+  }
+
+  .archive-new-thumbnail img {
+    width: 100% !important;
+    height: 128px !important;
+    object-fit: contain !important;
+  }
+
+  #archive-new-player {
+    flex: 1 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .archive-player-welcome {
+    flex: 1 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+}
+
+/* MOBILE DESCRIPTION SPACING */
+
+@media (max-width: 720px) {
+
+  #archive .archive-new-description {
+    padding: 6px 4px !important;
+  }
+
+  #archive .archive-new-description p {
+    font-size: 11px !important;
+  }
+
+}
