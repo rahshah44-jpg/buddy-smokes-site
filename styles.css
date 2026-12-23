@@ -8654,3 +8654,18 @@ body > footer {
   }
 
 }
+#watch-testimony {
+  border-radius: 5px;
+}
+
+#watch-testimony:hover {
+  background: #542d93 !important;
+}
+
+@media (max-width: 720px) {
+  #testimony-premiere {
+    order: 6 !important;
+    width: 96% !important;
+    margin: 18px auto !important;
+  }
+}
