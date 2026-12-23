@@ -235,6 +235,7 @@ src="https://www.youtube.com/embed/znN4-aRryEI?rel=0"
 <wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
 <wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
 <wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
+<wistia-player id="top-story-wistia-6" media-id="mmexrfz1ka" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>   
 <button
   type="button"
   class="archive-player-close"
@@ -414,6 +415,41 @@ src="https://www.youtube.com/embed/znN4-aRryEI?rel=0"
   </div>
 
 </section>
+ <section id="testimony-premiere"
+  style="display:flex; flex-wrap:wrap; align-items:center;
+  gap:16px; padding:10px; margin:18px 0;
+  border:2px solid #8e55ff; background:#151515;">
+
+  <div style="flex:1; min-width:220px; text-align:center;
+    padding:12px; color:#ffffff;">
+
+    <div style="color:#c4a5ff; font-size:14px;
+      font-weight:bold; margin-bottom:12px;">
+      EXCLUSIVE • WORLD PREMIERE
+    </div>
+
+    <div style="font-size:26px; font-weight:bold;">
+      TESTIMONY
+    </div>
+
+    <div style="font-size:16px; margin-bottom:20px;">
+      A Buddy Smokes™ Film
+    </div>
+
+    <button type="button" id="watch-testimony"
+      style="background:#39216a; color:#ffffff;
+      border:1px solid #8e55ff; padding:7px 24px;
+      font-weight:bold; cursor:pointer;">
+      WATCH FULL VIDEO
+    </button>
+
+  </div>
+  <div style="flex:1; min-width:220px;">
+    <img src="assets/images/testimony.png"
+      alt="TESTIMONY — A Buddy Smokes Film"
+      style="display:block; width:100%; height:auto;">
+  </div>
+</section> 
  <section id="sweet-blossom-premiere"
   style="display:flex; flex-wrap:wrap; align-items:center;
   gap:16px; padding:10px; margin:18px 0;
@@ -4611,7 +4647,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="https://fast.wistia.com/embed/sby7c4l2dy.js" async type="module"></script>
 <script src="https://fast.wistia.com/embed/9jkfadh9mi.js" async type="module"></script>
 <script src="https://fast.wistia.com/embed/wkthxdbzml.js" async type="module"></script>
-<script src="https://fast.wistia.com/embed/hloky4vyc7.js" async type="module"></script>  
+<script src="https://fast.wistia.com/embed/hloky4vyc7.js" async type="module"></script> 
+<script src="https://fast.wistia.com/embed/mmexrfz1ka.js" async type="module"></script>  
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const archiveItems = document.querySelectorAll("#archive .archive-item");
@@ -4620,7 +4657,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("top-story-wistia-2"),
     document.getElementById("top-story-wistia-3"),
 document.getElementById("top-story-wistia-4"),
-document.getElementById("top-story-wistia-5")
+    document.getElementById("top-story-wistia-5"),
+    document.getElementById("top-story-wistia-6")
   ];
   const mediaFrame = document.querySelector("#featured-video .featured-media");
   const youtubePlayer = document.querySelector(".featured-youtube-video");
@@ -4640,7 +4678,7 @@ document.getElementById("top-story-wistia-5")
     mediaFrame.classList.add("wistia-active");
     player.play();
 
-    if (player.id === "top-story-wistia-5") {
+    if (player.id === "top-story-wistia-5" || player.id === "top-story-wistia-6") {
 window.scrollTo({
   top: window.matchMedia("(max-width: 720px)").matches
     ? mediaFrame.getBoundingClientRect().top + window.scrollY - 12
@@ -4664,7 +4702,23 @@ window.scrollTo({
       playFeaturedVideo(player);
     });
   });
+  const testimonyButton = document.getElementById("watch-testimony");
+  const testimonyPlayer = document.getElementById("top-story-wistia-6");
 
+  if (testimonyButton && testimonyPlayer) {
+    testimonyButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      testimonyPlayer.silentAutoplay = false;
+      testimonyPlayer.muted = false;
+      playFeaturedVideo(testimonyPlayer);
+    });
+
+    testimonyPlayer.addEventListener("ended", function () {
+      if (testimonyPlayer.classList.contains("is-active")) {
+        closeButton.click();
+      }
+    });
+  }
   const sweetBlossomButton = document.getElementById("watch-sweet-blossom");
   const sweetBlossomPlayer = document.getElementById("top-story-wistia-5");
 
@@ -4698,7 +4752,7 @@ sweetBlossomPlayer.muted = false;
     players.forEach(function (player) {
       if (typeof player.pause === "function") player.pause();
 
-      if (player.id === "top-story-wistia-5" &&
+      if ((player.id === "top-story-wistia-5" || player.id === "top-story-wistia-6") &&
           player.classList.contains("is-active")) {
         player.currentTime = 0;
       }
