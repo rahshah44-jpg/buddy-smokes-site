@@ -8669,3 +8669,50 @@ body > footer {
     margin: 18px auto !important;
   }
 }
+/* ANIMATED DESKTOP SMOKE */
+@media (min-width: 721px) and (hover: hover) and (pointer: fine) {
+  html:not(.buddy-age-locked) body::before,
+  html:not(.buddy-age-locked) body::after {
+    content: "";
+    position: fixed !important;
+    width: 36vw !important;
+    height: 116vh !important;
+    background: url("assets/images/buddy-smoke.webp") no-repeat !important;
+    background-size: 200% 100% !important;
+    opacity: 0.62 !important;
+    filter: none !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    will-change: transform;
+  }
+
+  html:not(.buddy-age-locked) body::before {
+    inset: -8vh auto auto -1.5vw !important;
+    background-position: left center !important;
+    animation: smokeDriftLeft 24s ease-in-out infinite alternate;
+  }
+
+  html:not(.buddy-age-locked) body::after {
+    inset: -8vh -1.5vw auto auto !important;
+    background-position: right center !important;
+    animation: smokeDriftRight 29s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes smokeDriftLeft {
+  from { transform: translate3d(-2vw, 4vh, 0) scale(1.01); }
+  to { transform: translate3d(2vw, -8vh, 0) scale(1.09); }
+}
+
+@keyframes smokeDriftRight {
+  from { transform: translate3d(2vw, 6vh, 0) scale(1.06); }
+  to { transform: translate3d(-2vw, -7vh, 0) scale(1.01); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.buddy-age-locked) body::before,
+  html:not(.buddy-age-locked) body::after {
+    animation: none !important;
+    will-change: auto;
+  }
+}
