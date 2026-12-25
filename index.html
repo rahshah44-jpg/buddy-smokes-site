@@ -5803,6 +5803,110 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("buddy-age-yes")?.addEventListener("click", routeAfterAdmission);
   document.addEventListener("DOMContentLoaded", routeAfterAdmission, { once: true });
 })();
+</script>
+<script>
+(() => {
+  const ID = 'G-VKCJ8PBEVR';
+  const KEY = 'buddy-analytics-consent';
+  const root = document.documentElement;
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  };
+  let choice = read();
+  let loaded = false;
+  const permitted = () => choice === 'yes' &&
+    navigator.globalPrivacyControl !== true &&
+    !root.classList.contains('buddy-age-locked');
+  window['ga-disable-' + ID] = true;
+  window.buddyAnalytics = function(name, params) {
+    if (permitted() && loaded) window.gtag('event', name, params || {});
+  };
+
+  function startAnalytics() {
+    if (!permitted()) return;
+    window['ga-disable-' + ID] = false;
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    const url = new URL(location.origin + location.pathname);
+    const query = new URLSearchParams(location.search);
+    const stories = ['testimony','sweet-blossom','changing-face',
+      'noid-opinion','legalization-broken'];
+    if (stories.includes(query.get('story'))) url.searchParams.set('story', query.get('story'));
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+      const value = query.get(key);
+      if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) url.searchParams.set(key, value);
+    }
+    let referrer = '';
+    try { referrer = new URL(document.referrer).origin; } catch (e) {}
+    window.gtag('config', ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: url.href,
+      page_referrer: referrer
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(tag);
+    document.dispatchEvent(new Event('buddy-analytics-ready'));
+  }
+
+  function stopAnalytics() {
+    window['ga-disable-' + ID] = true;
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.buddysmokes.com';
+      }
+    }
+  }
+
+  const box = document.createElement('section');
+  box.id = 'buddy-analytics-notice';
+  box.setAttribute('aria-label', 'Optional website analytics');
+  box.style.cssText = 'display:none;position:fixed;bottom:12px;left:12px;right:12px;max-width:560px;margin:auto;z-index:100000;background:#fff;color:#222;border:1px solid #008b95;border-radius:8px;padding:16px;box-shadow:0 4px 24px #0003;font:14px/1.45 Arial,sans-serif;box-sizing:border-box;';
+  box.innerHTML = '<strong>Optional website analytics</strong><p style="margin:8px 0 12px">Allow us to measure visits, content engagement and sponsor performance using Google Analytics? Your choice does not affect access to the site.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes">Allow analytics</button><button type="button" data-choice="no">Decline analytics</button></div>';
+  box.querySelectorAll('button').forEach(button => {
+    button.style.cssText = 'flex:1;min-width:130px;background:#008b95;color:white;border:1px solid #006974;border-radius:5px;padding:10px;cursor:pointer;font-weight:bold;';
+    button.addEventListener('click', () => {
+      choice = button.dataset.choice;
+      try { localStorage.setItem(KEY, choice); } catch (e) {}
+      box.style.display = 'none';
+      if (permitted()) startAnalytics(); else stopAnalytics();
+    });
+  });
+  document.body.appendChild(box);
+  const settings = document.createElement('a');
+  settings.href = '#';
+  settings.textContent = 'Analytics Settings';
+  settings.addEventListener('click', event => {
+    event.preventDefault();
+    if (!root.classList.contains('buddy-age-locked')) {
+      if (navigator.globalPrivacyControl === true) {
+        stopAnalytics();
+        alert('Analytics is disabled by your browser privacy preference.');
+      } else box.style.display = 'block';
+    }
+  });
+  document.querySelector('footer .footer-links')?.appendChild(settings);
+
+  function afterAdmission() {
+    if (root.classList.contains('buddy-age-locked')) return;
+    if (navigator.globalPrivacyControl === true) { stopAnalytics(); return; }
+    if (choice === 'yes') startAnalytics();
+    else if (choice !== 'no') box.style.display = 'block';
+  }
+  document.addEventListener('DOMContentLoaded', afterAdmission, {once:true});
+  document.getElementById('buddy-age-yes')?.addEventListener('click', afterAdmission);
+})();
 </script>  
 </body>
 </html>
