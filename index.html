@@ -5907,6 +5907,153 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('DOMContentLoaded', afterAdmission, {once:true});
   document.getElementById('buddy-age-yes')?.addEventListener('click', afterAdmission);
 })();
+</script> 
+<script>
+(() => {
+  const enabled = () => window['ga-disable-G-VKCJ8PBEVR'] === false &&
+    !document.documentElement.classList.contains('buddy-age-locked');
+  const emit = (name, params) => {
+    if (enabled()) window.buddyAnalytics?.(name, params);
+  };
+
+  /* ARTICLE ENGAGEMENT */
+  const articles = ['changing-face','noid-opinion','legalization-broken'];
+  const articleState = new Map();
+  const observer = new MutationObserver(checkArticles);
+  for (const id of articles) {
+    const overlay = document.getElementById(id + '-article');
+    if (overlay) observer.observe(overlay, {attributes:true, attributeFilter:['hidden']});
+  }
+  function finishArticle(id, state) {
+    if (state.seconds >= 1) emit('article_engagement', {
+      content_id:id, engaged_seconds:Math.round(state.seconds)
+    });
+    articleState.delete(id);
+  }
+  function checkArticles() {
+    if (!enabled()) { articleState.clear(); return; }
+    for (const id of articles) {
+      const overlay = document.getElementById(id + '-article');
+      if (!overlay) continue;
+      let state = articleState.get(id);
+      if (overlay.hidden) {
+        if (state) finishArticle(id, state);
+        continue;
+      }
+      if (!state) {
+        state = {seconds:0, marks:new Set(), last:performance.now()};
+        articleState.set(id, state);
+        emit('article_open', {content_id:id});
+      }
+      const popover = overlay.querySelector('.article-story-popover');
+      const depth = el => {
+        const range = el ? el.scrollHeight - el.clientHeight : 0;
+        return range > 2 ? el.scrollTop / range : 0;
+      };
+      const progress = Math.max(depth(overlay), depth(popover));
+      const now = performance.now();
+      if (!document.hidden && document.hasFocus()) {
+        state.seconds += Math.min((now - state.last)/1000, 1.5);
+        for (const mark of [50,90]) {
+          if (progress * 100 >= mark && !state.marks.has(mark)) {
+            state.marks.add(mark);
+            emit('article_scroll_' + mark, {content_id:id});
+          }
+        }
+      }
+      state.last = now;
+    }
+  }
+  window.addEventListener('pagehide', () => {
+    for (const [id,state] of articleState) finishArticle(id,state);
+  });
+
+  /* WISTIA VIDEO ENGAGEMENT */
+  const titles = {
+    '0gkmqf2f25':'who-is-buddy-smokes',
+    'sby7c4l2dy':'the-cannabis-campaign',
+    '9jkfadh9mi':'podcast-trailer',
+    'wkthxdbzml':'close-up-with-buddy',
+    'hloky4vyc7':'sweet-blossom',
+    'mmexrfz1ka':'testimony'
+  };
+  const bound = new WeakSet();
+  function bindVideos() {
+    document.querySelectorAll('wistia-player').forEach(player => {
+      if (bound.has(player)) return;
+      bound.add(player);
+      let started = false;
+      const marks = new Set();
+      const contentId = () => titles[player.getAttribute('media-id')] || player.getAttribute('media-id');
+      player.addEventListener('play', () => {
+        if (!enabled() || started) return;
+        started = true;
+        emit('wistia_start', {content_id:contentId()});
+      });
+      player.addEventListener('percent-watched-change', event => {
+        if (!enabled() || !started) return;
+        const percent = Number(event.detail?.percentWatched ?? player.percentWatched) * 100;
+        for (const mark of [25,50,75,100]) {
+          if (percent >= mark && !marks.has(mark)) {
+            marks.add(mark);
+            emit('wistia_watch_' + mark, {content_id:contentId()});
+          }
+        }
+      });
+      player.addEventListener('ended', () => {
+        if (enabled() && started) emit('wistia_ended', {content_id:contentId()});
+        started = false;
+        marks.clear();
+      });
+    });
+  }
+  new MutationObserver(bindVideos).observe(document.body, {childList:true,subtree:true});
+  bindVideos();
+
+  /* SPONSOR PERFORMANCE */
+  const seen = new Set();
+  const visibleSince = new Map();
+  function sponsorPanels() {
+    return Array.from(document.querySelectorAll('.advertisement-panel'));
+  }
+  function sponsorInfo(panel) {
+    const slot = sponsorPanels().indexOf(panel) + 1;
+    return {sponsor_slot:'slot_' + slot,
+      sponsor_id:panel.dataset.sponsorId || 'slot_' + slot};
+  }
+  function sponsorLink(panel) {
+    return panel.querySelector('a[href^="https://"], a[href^="http://"]');
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    const panel = link?.closest('.advertisement-panel');
+    if (panel && link === sponsorLink(panel)) emit('sponsor_click', sponsorInfo(panel));
+  }, true);
+  function checkSponsors() {
+    if (!enabled() || document.hidden || !document.hasFocus()) {
+      visibleSince.clear(); return;
+    }
+    for (const panel of sponsorPanels()) {
+      if (seen.has(panel) || !sponsorLink(panel)) continue;
+      const r = panel.getBoundingClientRect();
+      const w = Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0));
+      const h = Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));
+      const x = (Math.max(r.left,0)+Math.min(r.right,innerWidth))/2;
+      const y = (Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2;
+      const clear = w > 0 && h > 0 && panel.contains(document.elementFromPoint(x,y));
+      if (r.width*r.height > 0 && w*h/(r.width*r.height) >= .5 && clear) {
+        const now = performance.now();
+        if (!visibleSince.has(panel)) visibleSince.set(panel,now);
+        else if (now-visibleSince.get(panel) >= 1000) {
+          seen.add(panel);
+          emit('sponsor_impression', sponsorInfo(panel));
+        }
+      } else visibleSince.delete(panel);
+    }
+  }
+  document.addEventListener('buddy-analytics-ready', checkArticles);
+  setInterval(() => { checkArticles(); checkSponsors(); },1000);
+})();
 </script>  
 </body>
 </html>
