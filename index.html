@@ -5728,6 +5728,50 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+</script> 
+<script>
+(() => {
+  const story = new URLSearchParams(location.search).get("story");
+  const routes = new Map([
+    ["testimony", "#watch-testimony"],
+    ["sweet-blossom", "#watch-sweet-blossom"],
+    ["changing-face", '#latest [data-article="changing-face"]'],
+    ["noid-opinion", '#latest [data-article="noid-opinion"]'],
+    ["legalization-broken", '#latest [data-article="legalization-broken"]'],
+    ["#testimony-premiere", "#watch-testimony"],
+    ["#sweet-blossom-premiere", "#watch-sweet-blossom"],
+    ["#changing-face-article", '#latest [data-article="changing-face"]'],
+    ["#noid-opinion-article", '#latest [data-article="noid-opinion"]'],
+    ["#legalization-broken-article", '#latest [data-article="legalization-broken"]']
+  ]);
+
+  const selector = routes.get(story === null ? location.hash : story);
+  if (!selector) return;
+
+  let routed = false;
+
+  function routeAfterAdmission() {
+    requestAnimationFrame(() => {
+      if (routed || document.documentElement.classList.contains("buddy-age-locked")) return;
+
+      const control = document.querySelector(selector);
+      if (!control || control.closest("[inert]")) return;
+
+      routed = true;
+
+      if (control.matches("[data-article]")) {
+        control.closest(".culture-article")?.scrollIntoView({ block: "start" });
+        control.click();
+      } else {
+        control.scrollIntoView({ block: "center" });
+        control.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  document.getElementById("buddy-age-yes")?.addEventListener("click", routeAfterAdmission);
+  document.addEventListener("DOMContentLoaded", routeAfterAdmission, { once: true });
+})();
 </script>  
 </body>
 </html>
