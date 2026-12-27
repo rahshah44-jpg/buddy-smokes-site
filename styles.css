@@ -8919,3 +8919,12 @@ html.bs-modern #homepage-advertisements [data-sponsor-slot="slot_2"] span::after
 html.bs-modern #homepage-advertisements [data-sponsor-slot="slot_3"] span::after{content:"PLACEMENT 03 · RESERVED";font-size:12px;letter-spacing:.06em;color:#5f6167;}
 html.bs-modern #homepage-advertisements [data-sponsor-slot="slot_4"] span::after{content:"PLACEMENT 04 · RESERVED";font-size:12px;letter-spacing:.06em;color:#5f6167;}
 }
+
+/* Retain the original compact mobile navigation: older high-specificity mobile
+   button rules must not expose the alternate desktop-only navigation links. */
+@media (max-width: 880px) {
+  html body > header .main-nav > a.bs-desktop-nav,
+  html body > header > a.bs-header-connect.bs-desktop-nav {
+    display: none !important;
+  }
+}
