@@ -25,7 +25,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="styles.css?v=64">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -2309,6 +2309,8 @@ document.addEventListener("DOMContentLoaded", function () {
         play.addEventListener("click", () => {
           if (media.state === "playing") media.pause?.();
           else {
+            media.silentAutoplay = false;
+            media.muted = false;
             const result = media.play?.();
             if (result?.catch) result.catch(() => {});
           }
