@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://xcphtggrnqgyvgremjwh.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Administration | Buddy Smokes™</title>
+<link rel="stylesheet" href="admin.css">
+<script defer src="vendor/supabase-2.121.0.js"></script>
+<script defer src="config.js"></script>
+<script defer src="auth.js"></script>
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header class="topbar">
+<a class="wordmark" href="../">BUDDY <span>SMOKES™</span></a>
+<div class="top-actions"><a href="../">Public website</a><button id="sign-out" class="button ghost" hidden>Sign out</button></div>
+</header>
+<main class="shell">
+<section class="panel auth-check" id="checking" aria-live="polite">
+<h1>Administration</h1><p id="auth-message">Verifying administrator access…</p>
+<button id="retry-auth" class="button" hidden>Try again</button>
+<noscript>JavaScript is required to sign in and access administration.</noscript>
+</section>
+<section id="dashboard" hidden>
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Audience Reactions</h1><p class="muted">Review and moderate comments on the public website.</p></div><p id="signed-in" class="signed-in"></p></div>
+<div class="panel">
+<div class="toolbar">
+<label for="filter">Status</label>
+<select id="filter"><option value="all">All reactions</option><option value="published">Published</option><option value="pending">Pending</option><option value="rejected">Hidden</option></select>
+<button class="button ghost" id="refresh" type="button">Refresh</button>
+</div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="reactions" class="reactions"></div>
+<div class="pagination" id="pagination" hidden><button class="button ghost" id="previous">Previous</button><span id="page-number"></span><button class="button ghost" id="next">Next</button></div>
+</div>
+<p class="muted footnote">Hiding a reaction removes it from the public view without deleting it. Restore it here at any time.</p>
+</section>
+</main>
+</body>
+</html>
