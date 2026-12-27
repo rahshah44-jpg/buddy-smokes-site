@@ -2303,7 +2303,8 @@ document.addEventListener("DOMContentLoaded", function () {
         media.addEventListener("play", () => { play.textContent = "❚❚ Pause"; sync(); });
         media.addEventListener("pause", () => { play.textContent = "▶ Play"; sync(); });
         media.addEventListener("ended", () => { play.textContent = "▶ Play again"; media.currentTime = 0; sync(); });
-        media.addEventListener("time-change", sync);
+        media.addEventListener("time-update", sync);
+        media.addEventListener("seeked", sync);
         media.addEventListener("error", () => { play.textContent = "Audio unavailable"; play.disabled = true; });
         seek.addEventListener("input", () => { media.currentTime = Number(seek.value); sync(); });
         play.addEventListener("click", () => {
