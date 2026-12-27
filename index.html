@@ -255,7 +255,7 @@
 
 <iframe
   class="featured-youtube-video"
-src="https://www.youtube.com/embed/znN4-aRryEI?rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fbuddysmokes.com"
+src="https://www.youtube.com/embed/znN4-aRryEI?rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fbuddysmokes.com&amp;loop=1&amp;playlist=znN4-aRryEI"
   title="Buddy Smokes & The Cannabis Campaign"
   frameborder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -264,12 +264,12 @@ src="https://www.youtube.com/embed/znN4-aRryEI?rel=0&amp;enablejsapi=1&amp;origi
   
 </iframe> 
     
-<wistia-player id="top-story-wistia-1" media-id="0gkmqf2f25" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-<wistia-player id="top-story-wistia-2" media-id="sby7c4l2dy" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-<wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-<wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-<wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>
-<wistia-player id="top-story-wistia-6" media-id="mmexrfz1ka" class="top-story-wistia" aspect="1.7777777777777777"></wistia-player>   
+<wistia-player id="top-story-wistia-1" media-id="0gkmqf2f25" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>
+<wistia-player id="top-story-wistia-2" media-id="sby7c4l2dy" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>
+<wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>
+<wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>
+<wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>
+<wistia-player id="top-story-wistia-6" media-id="mmexrfz1ka" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="loop"></wistia-player>   
 <button
   type="button"
   class="archive-player-close"
@@ -1685,7 +1685,7 @@ loadReactions();
   class="podcast-wistia-player"
   media-id="9jkfadh9mi"
   aspect="1.7777777777777777"
-  end-video-behavior="reset">
+  end-video-behavior="loop">
 </wistia-player>
       </div>
       
@@ -1745,6 +1745,7 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
     event.preventDefault();
     if (playButton.disabled) return;
 
+    document.querySelectorAll("#archive-new-player audio, #archive-new-player wistia-player").forEach(p => p.pause?.());
     screen.classList.add("is-playing");
     player.play();
 
@@ -1755,53 +1756,10 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
   playButton.addEventListener("click", playPodcast);
   document.querySelector("#podcast .view-podcasts")
     .addEventListener("click", playPodcast);
-  player.addEventListener("ended", () => {
-    player.currentTime = 0;
-    screen.classList.remove("is-playing");
-  });  
+
 })();
 </script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  const archive = document.getElementById("archive");
-  const podcast = document.getElementById("podcast");
-  const culture = document.getElementById("culture-banner");
-  const articles = document.getElementById("latest");
-  const interviews = document.getElementById("interviews");
-  const characters = document.getElementById("characters");
-  const reactions = document.getElementById("audience-reactions");
-  const stayConnected = document.querySelector(".sidebar-panel.stay-connected");
-  const sidebar = document.getElementById("sidebar");
-
-  if (archive && podcast && culture && articles && interviews && characters) {
-    podcast.after(interviews);
-    interviews.after(culture);
-    culture.after(articles);
-    articles.after(characters);
-    characters.after(archive);
-  }
-
-  const mobileLayout = window.matchMedia("(max-width: 720px)");
-
-  function positionStayConnected() {
-
-    if (!reactions || !stayConnected || !sidebar) return;
-
-    if (mobileLayout.matches) {
-      sidebar.prepend(stayConnected);
-    } else {
-      reactions.after(stayConnected);
-    }
-
-  }
-
-  positionStayConnected();
-
-  mobileLayout.addEventListener("change", positionStayConnected);
-
-});
-</script> 
+ 
 <!-- =======================================================
      INTERVIEW ROOM
      ======================================================= -->
@@ -2162,7 +2120,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <button type="button" data-category="videos">VIDEOS</button>
           <button type="button" data-category="articles">ARTICLES</button>
           <button type="button" data-category="interviews">INTERVIEWS</button>
-          <button type="button" data-category="music">MUSIC</button>
+          <button type="button" data-category="music">SUNO MUSIC</button>
           <button type="button" data-category="podcasts">PODCASTS</button>
 
         </div>
@@ -2218,7 +2176,20 @@ document.addEventListener("DOMContentLoaded", function () {
       {
         title: "Sweet Blossom — Dream ft. Sour Diesel",
         category: "music",
-        media: "hloky4vyc7"
+        media: "hloky4vyc7",
+        audioOnly: true
+      },
+      {
+        title: "Sweet Blossom (Slow Version)",
+        category: "music",
+        audio: "audio/sweet-blossom-slow.m4a",
+        audioOnly: true
+      },
+      {
+        title: "Testimony — Buddy Smokes",
+        category: "music",
+        media: "mmexrfz1ka",
+        audioOnly: true
       },
       {
         title: "All Buds, No Bullshit™ — Podcast Trailer",
@@ -2247,7 +2218,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function stopArchiveVideo() {
 
-      const current = player.querySelector("wistia-player");
+      const current = player.querySelector("wistia-player, audio");
 
       if (current && typeof current.pause === "function") {
         current.pause();
@@ -2255,10 +2226,104 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    function playArchiveAudio(item) {
+      stopArchiveVideo();
+      player.replaceChildren();
+      player.classList.add("is-active", "archive-audio-active");
+      document.querySelectorAll("#featured-video wistia-player, #podcast wistia-player").forEach(p => p.pause?.());
+      const yt = document.querySelector(".featured-youtube-video");
+      if (yt) yt.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}), "https://www.youtube.com");
+      const heading = document.createElement("div");
+      heading.className = "archive-playing-heading";
+      const label = document.createElement("span");
+      label.textContent = item.title;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "archive-new-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close archive audio");
+      close.addEventListener("click", () => {
+        stopArchiveVideo();
+        player.innerHTML = welcome;
+        player.classList.remove("is-active", "archive-audio-active");
+      });
+      heading.append(label, close);
+      const card = document.createElement("div");
+      card.className = "archive-audio-card";
+      const name = document.createElement("strong");
+      name.textContent = "SUNO MUSIC";
+      const note = document.createElement("p");
+      note.textContent = "Audio-only playback";
+      card.append(name, note);
+      player.append(heading, card);
+      if (item.audio) {
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.preload = "metadata";
+        audio.src = item.audio;
+        audio.setAttribute("aria-label", item.title);
+        card.append(audio);
+        audio.play().catch(() => {});
+      } else {
+        const media = document.createElement("wistia-player");
+        media.className = "archive-audio-source";
+        media.setAttribute("media-id", item.media);
+        media.setAttribute("playsinline", "true");
+        media.setAttribute("end-video-behavior", "reset");
+        media.setAttribute("aria-hidden", "true");
+        media.setAttribute("tabindex", "-1");
+        const controls = document.createElement("div");
+        controls.className = "archive-audio-controls";
+        const play = document.createElement("button");
+        play.type = "button";
+        play.textContent = "Loading audio…";
+        play.disabled = true;
+        const seek = document.createElement("input");
+        seek.type = "range";
+        seek.min = "0";
+        seek.max = "0";
+        seek.step = "0.1";
+        seek.value = "0";
+        seek.disabled = true;
+        seek.setAttribute("aria-label", "Playback position");
+        const clock = document.createElement("span");
+        clock.textContent = "0:00 / 0:00";
+        const fmt = time => { const t = Math.max(0, Math.floor(Number(time) || 0)); return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); };
+        function sync() {
+          const duration = Number(media.duration) || 0;
+          const time = Number(media.currentTime) || 0;
+          if (duration > 0) {
+            seek.disabled = false;
+            seek.max = String(duration);
+            if (document.activeElement !== seek || !seek.matches(":active")) seek.value = String(Math.min(time,duration));
+          }
+          clock.textContent = fmt(time) + " / " + fmt(duration);
+        }
+        media.addEventListener("api-ready", () => { play.disabled = false; play.textContent = "▶ Play"; sync(); }, {once:true});
+        media.addEventListener("play", () => { play.textContent = "❚❚ Pause"; sync(); });
+        media.addEventListener("pause", () => { play.textContent = "▶ Play"; sync(); });
+        media.addEventListener("ended", () => { play.textContent = "▶ Play again"; media.currentTime = 0; sync(); });
+        media.addEventListener("time-change", sync);
+        media.addEventListener("error", () => { play.textContent = "Audio unavailable"; play.disabled = true; });
+        seek.addEventListener("input", () => { media.currentTime = Number(seek.value); sync(); });
+        play.addEventListener("click", () => {
+          if (media.state === "playing") media.pause?.();
+          else {
+            const result = media.play?.();
+            if (result?.catch) result.catch(() => {});
+          }
+        });
+        controls.append(play, seek, clock);
+        card.append(controls, media);
+      }
+      if (window.matchMedia("(max-width: 880px)").matches) player.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
     function playArchiveVideo(media, title) {
 
       stopArchiveVideo();
       player.replaceChildren();
+      player.classList.remove("archive-audio-active");
       player.classList.add("is-active");
 
       const heading = document.createElement("div");
@@ -2285,7 +2350,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       video.setAttribute("media-id", media);
       video.setAttribute("aspect", "1.7777777777777777");
-      video.setAttribute("end-video-behavior", "reset");
+      video.setAttribute("end-video-behavior", "loop");
 
       video.addEventListener("api-ready", function () {
 
@@ -2352,7 +2417,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         label.textContent = item.category === "articles"
           ? "READ ARTICLE"
-          : "WATCH VIDEO";
+          : item.audioOnly ? "LISTEN TO AUDIO" : "WATCH VIDEO";
 
         button.append(title, label);
 
@@ -2362,6 +2427,8 @@ document.addEventListener("DOMContentLoaded", function () {
             stopArchiveVideo();
 window.archiveArticleReturn = button;
 item.articleLink.click();
+          } else if (item.audioOnly) {
+            playArchiveAudio(item);
           } else {
             playArchiveVideo(item.media, item.title);
           }
@@ -2377,6 +2444,11 @@ item.articleLink.click();
     toggle.addEventListener("click", function () {
 
       menu.hidden = !menu.hidden;
+      if (menu.hidden && player.classList.contains("archive-audio-active")) {
+        stopArchiveVideo();
+        player.innerHTML = welcome;
+        player.classList.remove("is-active","archive-audio-active");
+      }
 
       toggle.setAttribute(
         "aria-expanded",
@@ -3067,11 +3139,11 @@ item.articleLink.click();
 
 </script>
 
-  <section class="bs-desktop-only bs-band" id="bs-music" hidden><div class="bs-section-head"><h2>Cannabis in the Music</h2><p>Watch & Listen · Original music from The Resin Team and cannabis-inspired music by guest artists.</p></div><div class="bs-music-grid"><button type="button" class="bs-small-card " data-bs-play="sweet"><img src="assets/images/sweet-blossom.png" alt=""><span class="bs-category">Music · World premiere</span><strong>SWEET BLOSSOM</strong><span class="bs-card-description">Dream ft. Sour Diesel</span></button><button type="button" class="bs-small-card " data-bs-play="youtube"><span class="bs-smoke-thumbnail" aria-hidden="true"></span><span class="bs-category">Music video</span><strong>THEY WANT NO SMOKE</strong><span class="bs-card-description">Buddy Smokes</span></button><div class="bs-guest"><div class="bs-guest-visual">ARTIST VIDEO</div><span class="bs-category">Guest artist · Video</span><strong>Featured music video</strong><p>Reserved for an authorized artist video.</p></div><div class="bs-guest"><div class="bs-guest-visual">ARTIST VIDEO</div><span class="bs-category">Guest artist · Official video</span><strong>Featured artist release</strong><p>Reserved for an authorized official video and artist credit.</p></div></div></section><section class="bs-desktop-only bs-band" id="bs-product" hidden><div class="bs-section-head"><h2>Buddy Smokes™ Products</h2><p>Original merchandise — store in development.</p></div><div class="bs-product-panel"><strong>COMING SOON</strong><p>Original Buddy Smokes™ apparel and merchandise.</p></div></section><section class="bs-desktop-only bs-ticker" id="bs-logo-strip" hidden aria-label="Future sponsor logo positions"><p>PARTNER LOGO STRIP · RESERVED POSITIONS</p><div class="bs-ticker-window"><div class="bs-ticker-track"><div class="bs-logo-slot" >PARTNER LOGO 01</div><div class="bs-logo-slot" >PARTNER LOGO 02</div><div class="bs-logo-slot" >PARTNER LOGO 03</div><div class="bs-logo-slot" >PARTNER LOGO 04</div><div class="bs-logo-slot" >PARTNER LOGO 05</div><div class="bs-logo-slot" >PARTNER LOGO 06</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 01</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 02</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 03</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 04</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 05</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 06</div></div></div><button type="button" id="bs-ticker-toggle" aria-pressed="false">Pause scrolling</button></section>
+  <section class="bs-desktop-only bs-band" id="bs-music" hidden><div class="bs-section-head"><h2>Cannabis in the Music</h2><p>Watch & Listen · Original music from The Resin Team and cannabis-inspired music by guest artists.</p></div><div class="bs-music-grid"><button type="button" class="bs-small-card " data-bs-play="sweet"><img src="assets/images/sweet-blossom.png" alt=""><span class="bs-category">Music · World premiere</span><strong>SWEET BLOSSOM</strong><span class="bs-card-description">Dream ft. Sour Diesel</span></button><button type="button" class="bs-small-card " data-bs-play="youtube"><span class="bs-smoke-thumbnail" aria-hidden="true"></span><span class="bs-category">Music video</span><strong>THEY WANT NO SMOKE</strong><span class="bs-card-description">Buddy Smokes</span></button><a class="bs-guest bs-guest-link" href="https://www.youtube.com/watch?v=lj9FVlEtknU" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual">▶ WATCH ON YOUTUBE</div><span class="bs-category">Official music video</span><strong>DR. GREENTHUMB</strong><p>Cypress Hill</p></a><a class="bs-guest bs-guest-link" href="https://www.youtube.com/watch?v=Wa5B22KAkEk" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual">▶ WATCH ON YOUTUBE</div><span class="bs-category">Official music video</span><strong>YOUNG, WILD &amp; FREE</strong><p>Snoop Dogg &amp; Wiz Khalifa ft. Bruno Mars</p></a></div></section><section class="bs-desktop-only bs-band" id="bs-product" hidden><div class="bs-section-head"><h2>Buddy Smokes™ Products</h2><p>Original merchandise — store in development.</p></div><div class="bs-product-panel"><strong>COMING SOON</strong><p>Original Buddy Smokes™ apparel and merchandise.</p></div></section><section class="bs-desktop-only bs-ticker" id="bs-logo-strip" hidden aria-label="Future sponsor logo positions"><p>PARTNER LOGO STRIP · RESERVED POSITIONS</p><div class="bs-ticker-window"><div class="bs-ticker-track"><div class="bs-logo-slot" >PARTNER LOGO 01</div><div class="bs-logo-slot" >PARTNER LOGO 02</div><div class="bs-logo-slot" >PARTNER LOGO 03</div><div class="bs-logo-slot" >PARTNER LOGO 04</div><div class="bs-logo-slot" >PARTNER LOGO 05</div><div class="bs-logo-slot" >PARTNER LOGO 06</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 01</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 02</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 03</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 04</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 05</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 06</div></div></div><button type="button" id="bs-ticker-toggle" aria-pressed="false">Pause scrolling</button></section>
 </main>
 
 
-<footer><div class="bs-footer-explore bs-desktop-only" hidden><div><strong>BUDDY SMOKES™ &amp; THE CANNABIS CAMPAIGN™</strong><p>My Story Pictures creates original characters, music and stories built to spark conversation.</p></div><nav aria-label="Explore"><h3>EXPLORE</h3><a href="#culture-banner">Culture</a><a href="#bs-music">Cannabis in the Music</a><a href="#podcast">Podcast</a><a href="#interviews">Interviews</a><a href="#characters">The Resin Team</a><a href="#archive">Archive</a><a href="#bs-product">Product</a><a href="#about">About</a></nav><div><h3>STAY CONNECTED</h3><p>Get the latest updates, new drops and exclusive content.</p><a href="#newsletter-subscribe-form">JOIN OUR NEWSLETTER</a></div></div>
+<footer><div class="bs-footer-explore bs-desktop-only" hidden><div><strong>BUDDY SMOKES™ &amp; THE CANNABIS CAMPAIGN™</strong><p>My Story Pictures creates original characters, music and stories built to spark conversation.</p><img class="bs-msp-footer-logo" src="assets/images/my-story-pictures-studio-logo.png" alt="My Story Pictures logo" loading="lazy"></div><nav aria-label="Explore"><h3>EXPLORE</h3><a href="#culture-banner">Culture</a><a href="#bs-music">Cannabis in the Music</a><a href="#podcast">Podcast</a><a href="#interviews">Interviews</a><a href="#characters">The Resin Team</a><a href="#archive">Archive</a><a href="#bs-product">Product</a></nav><div><h3>STAY CONNECTED</h3><p>Get the latest updates, new drops and exclusive content.</p><a href="#newsletter-subscribe-form">JOIN OUR NEWSLETTER</a></div></div>
 
   <p class="footer-copyright">
     © My Story Pictures. All Rights Reserved.
@@ -4722,6 +4794,7 @@ document.getElementById("top-story-wistia-4"),
   if (!mediaFrame || !closeButton || players.some(player => !player)) return;
 
   function playFeaturedVideo(player) {
+    document.querySelectorAll("#archive-new-player audio, #archive-new-player wistia-player").forEach(p => p.pause?.());
     mediaFrame.classList.remove("bs-youtube-active");
     if (youtubePlayer) youtubePlayer.src = youtubePlayer.src;
 
@@ -4759,6 +4832,7 @@ window.scrollTo({
     } else if (action === "who" || action === "tcc") {
       playFeaturedVideo(players[action === "who" ? 0 : 1]);
     } else if (action === "youtube" && youtubePlayer) {
+      document.querySelectorAll("#archive-new-player audio, #archive-new-player wistia-player").forEach(p => p.pause?.());
       players.forEach(p => {p.pause?.();p.classList.remove("is-active");});
       mediaFrame.classList.remove("wistia-active");
       mediaFrame.classList.add("bs-youtube-active");
@@ -4785,11 +4859,7 @@ window.scrollTo({
       playFeaturedVideo(testimonyPlayer);
     });
 
-    testimonyPlayer.addEventListener("ended", function () {
-      if (testimonyPlayer.classList.contains("is-active")) {
-        closeButton.click();
-      }
-    });
+
   }
   const sweetBlossomButton = document.getElementById("watch-sweet-blossom");
   const sweetBlossomPlayer = document.getElementById("top-story-wistia-5");
@@ -4802,11 +4872,7 @@ sweetBlossomPlayer.muted = false;
       playFeaturedVideo(sweetBlossomPlayer);
     });
 
-    sweetBlossomPlayer.addEventListener("ended", function () {
-      if (sweetBlossomPlayer.classList.contains("is-active")) {
-        closeButton.click();
-      }
-    });
+
 
     document.addEventListener("click", function (event) {
       if (
@@ -6105,19 +6171,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
- const mq=window.matchMedia("(min-width: 881px)");
  const by=id=>document.getElementById(id);
  const main=document.querySelector("main");
  const feature=by("featured-video"), ar=by("audience-reactions"), sub=document.querySelector(".stay-connected"), watch=by("watch-testimony");
  const podcast=by("podcast"), interview=by("interviews"), culture=by("culture-banner"), latest=by("latest"), archive=by("archive"), characters=by("characters"), ads=by("homepage-advertisements"), closing=document.querySelector(".closing-row");
  const originalInterview=interview.querySelector(".lower-media-card");
  const originalImage=originalInterview.querySelector(".lower-media-placeholder");
- const mobileLayout=document.querySelector(".homepage-layout");
- const desktopHero=by("bs-desktop-hero");
  const reactionDialogs=[by("join-conversation-modal"),by("all-reactions-modal")].filter(Boolean);
- const nodes=[feature,ar,sub,watch,podcast,interview,culture,latest,archive,characters,ads,closing,originalImage,...reactionDialogs].filter(Boolean);
- const anchors=new Map();
- for (const node of nodes) {const mark=document.createComment("original layout");node.before(mark);anchors.set(node,mark);}
  // Real podcast player remains inside #podcast. The new ad is a separate, stable placement.
  const podrow=document.createElement("div");podrow.className="bs-podcast-row bs-desktop-only";podrow.hidden=true;
  const podad=document.createElement("aside");podad.className="advertisement-panel bs-podcast-ad";podad.dataset.sponsorSlot="podcast_presenting";podad.innerHTML='<span class="bs-category">ADVERTISEMENT</span><div><strong>Podcast sponsor</strong><p>Premium advertisement placement</p><span>PODCAST AD · RESERVED</span></div>';
@@ -6125,12 +6185,10 @@ document.addEventListener("DOMContentLoaded", () => {
  const lead=document.createElement("div");lead.className="bs-interview-lead bs-desktop-only";lead.hidden=true;
  const copy=document.createElement("div");copy.className="bs-interview-copy";copy.innerHTML='<span class="bs-category">COMING SOON</span><h3>Creators. Artists. Voices from the culture.</h3><p>Original conversations about storytelling, music, cannabis culture and the people shaping it.</p><a href="#interviews">EXPLORE THE INTERVIEW ROOM</a>';
  lead.append(copy);interview.querySelector(".lower-card-grid").before(lead);
- const aboutDetails=document.createElement("details");aboutDetails.className="bs-about-details bs-desktop-only";aboutDetails.hidden=true;aboutDetails.innerHTML="<summary>About My Story Pictures</summary>";document.querySelector("footer .bs-footer-explore").after(aboutDetails);
- document.querySelector('.bs-footer-explore a[href="#about"]').addEventListener("click",()=>{aboutDetails.open=true;});
+ const aboutDetails=document.createElement("details");aboutDetails.className="bs-about-details bs-desktop-only";aboutDetails.hidden=true;aboutDetails.innerHTML="<summary>About MSP</summary>";document.querySelector("footer .bs-footer-explore").after(aboutDetails);
  const adHeading=document.createElement("div");adHeading.className="bs-ad-heading bs-desktop-only";adHeading.hidden=true;adHeading.innerHTML='<h2>Founding sponsors</h2><p>Four reserved advertising placements.</p>';ads.before(adHeading);
  const oldTitles=[...interview.querySelectorAll(".lower-media-card")].map(card=>({card,title:card.querySelector("h3").textContent,description:card.querySelector("p").textContent}));
  function position() {
-   if(mq.matches){
     document.documentElement.classList.add("bs-modern");
     document.querySelectorAll(".bs-desktop-only,.bs-brand-text").forEach(e=>e.hidden=false);
     by("bs-feature-player").append(feature);by("bs-watch-control").append(watch);
@@ -6140,17 +6198,8 @@ document.addEventListener("DOMContentLoaded", () => {
     main.append(podrow,interview,culture,latest,by("bs-music"),archive,characters,by("bs-product"),adHeading,ads,by("bs-logo-strip"));aboutDetails.append(closing);
     oldTitles[1].card.querySelector("h3").textContent="Stories, ideas and perspectives";
     oldTitles[2].card.querySelector("h3").textContent="Unfiltered conversations";
-   }else{
-    document.documentElement.classList.remove("bs-modern");
-    document.querySelectorAll(".bs-desktop-only,.bs-brand-text").forEach(e=>e.hidden=true);
-    for(const [node,mark] of anchors) mark.after(node);
-    // The original layout expects the subscription panel in the sidebar on mobile.
-    if(window.matchMedia("(max-width: 720px)").matches)by("sidebar").prepend(sub);
-    else ar.after(sub);
-    oldTitles.forEach(v=>v.card.querySelector("h3").textContent=v.title);
-   }
  }
- position();mq.addEventListener("change",position);
+ position();
  const ticker=by("bs-ticker-toggle");ticker.addEventListener("click",()=>{const paused=ticker.getAttribute("aria-pressed")==="true";ticker.setAttribute("aria-pressed",String(!paused));ticker.textContent=paused?"Pause scrolling":"Resume scrolling";by("bs-logo-strip").classList.toggle("is-paused",!paused);});
 });
 </script>
