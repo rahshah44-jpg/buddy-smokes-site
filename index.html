@@ -32,7 +32,86 @@
   // Fail open for layout only; leave the age gate untouched.
   document.addEventListener("DOMContentLoaded",() => setTimeout(() => document.documentElement.classList.remove("bs-layout-pending"),0),{once:true});
 </script>
-<link rel="stylesheet" href="styles.css?v=66">
+<script>
+(() => {
+  // One site-wide owner: hidden embeds may never start independently.
+  const bound = new WeakSet(), forcedMute = new WeakMap(), intent = new WeakMap();
+  let owner = null, pauseYoutube = null;
+  const all = () => [...document.querySelectorAll("wistia-player,audio,video")];
+  const isYoutube = p => p?.id === "bs-youtube-player";
+  const playerIn = path => path.find(n => n?.matches?.("wistia-player,audio,video"));
+  const interactive = p => !!p?.isConnected && !p.inert && !p.closest("[inert]") &&
+    (!p.classList.contains("top-story-wistia") || p.classList.contains("is-active"));
+  function muteAndPause(p) {
+    if (!p) return;
+    if (isYoutube(p)) {
+      if (pauseYoutube) pauseYoutube();
+      else p.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube.com");
+      return;
+    }
+    if (!forcedMute.has(p)) forcedMute.set(p, typeof p.muted === "boolean" ? p.muted : false);
+    try { p.muted = true; p.pause?.(); } catch (_) {}
+  }
+  function restore(p) {
+    if (!forcedMute.has(p)) return;
+    const muted = forcedMute.get(p); forcedMute.delete(p);
+    try {p.muted = muted;} catch (_) {}
+  }
+  function claim(p) {
+    if (!p) return;
+    owner = p;
+    all().forEach(q => {if (q !== p) muteAndPause(q);});
+    const yt = document.getElementById("bs-youtube-player");
+    if (yt && yt !== p) muteAndPause(yt);
+    restore(p);
+  }
+  function release(p) {
+    if (owner === p) owner = null;
+    muteAndPause(p);
+  }
+  function setInteractive(p, yes) {
+    if (!p) return;
+    p.inert = !yes;
+    if (yes) {p.removeAttribute("aria-hidden");p.removeAttribute("tabindex");}
+    else {p.setAttribute("aria-hidden","true");p.setAttribute("tabindex","-1");}
+  }
+  function bind(p) {
+    if (!p || bound.has(p)) return;
+    bound.add(p);
+    p.addEventListener("play", event => {
+      if (p === owner) return;
+      // A viewer can resume a visible player through its own native controls.
+      if (interactive(p) && Date.now() - (intent.get(p) || 0) < 2000) {claim(p);return;}
+      // Ignore global keyboard/autoplay events from all nonselected embeds.
+      muteAndPause(p);
+      event.stopImmediatePropagation();
+    },true);
+    p.addEventListener("api-ready", () => {if (owner !== p) muteAndPause(p);});
+  }
+  const bindAll = () => all().forEach(bind);
+  new MutationObserver(bindAll).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener("DOMContentLoaded",bindAll);
+  // Do not cancel the native default: Space still clicks buttons/checkboxes,
+  // inserts a space in text fields and scrolls the page. Only stop global
+  // media shortcut listeners when the event does not belong to a player.
+  function rememberIntent(event) {
+    const p = playerIn(event.composedPath());
+    if (interactive(p)) intent.set(p,Date.now());
+  }
+  window.addEventListener("pointerdown",rememberIntent,true);
+  window.addEventListener("keydown",rememberIntent,true);
+  function scopedSpace(event) {
+    if (event.key !== " " && event.code !== "Space" && event.key !== "Spacebar") return;
+    const p = playerIn(event.composedPath());
+    if (!interactive(p)) event.stopImmediatePropagation();
+  }
+  // Bubble phase lets real target/control handlers run before suppressing
+  // document-level player shortcuts. No preventDefault, no synthetic clicks.
+  ["keydown","keyup","keypress"].forEach(type => document.addEventListener(type,scopedSpace));
+  window.buddyPlayback = {claim,release,bind,setInteractive,isOwner:p=>owner===p,setYoutubePause:f=>pauseYoutube=f};
+})();
+</script>
+<link rel="stylesheet" href="styles.css?v=67">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -255,7 +334,7 @@
 <button type="button" id="bs-testimony-poster" class="bs-desktop-only" hidden aria-label="Watch TESTIMONY"><img src="assets/images/testimony.png" alt="TESTIMONY — A Buddy Smokes™ Film"></button>
 
 <iframe
-  id="bs-youtube-player" class="featured-youtube-video"
+  id="bs-youtube-player" class="featured-youtube-video" inert aria-hidden="true" tabindex="-1"
 src="https://www.youtube.com/embed/znN4-aRryEI?rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fbuddysmokes.com"
   title="They Want No Smoke — Buddy Smokes"
   frameborder="0"
@@ -265,12 +344,12 @@ src="https://www.youtube.com/embed/znN4-aRryEI?rel=0&amp;enablejsapi=1&amp;origi
   
 </iframe> 
     
-<wistia-player id="top-story-wistia-1" media-id="0gkmqf2f25" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
-<wistia-player id="top-story-wistia-2" media-id="sby7c4l2dy" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
-<wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
-<wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
-<wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
-<wistia-player id="top-story-wistia-6" media-id="mmexrfz1ka" class="top-story-wistia" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-1" media-id="0gkmqf2f25" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-2" media-id="sby7c4l2dy" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-3" media-id="9jkfadh9mi" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-4" media-id="wkthxdbzml" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-5" media-id="hloky4vyc7" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
+<wistia-player id="top-story-wistia-6" media-id="mmexrfz1ka" class="top-story-wistia" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false" aspect="1.7777777777777777" end-video-behavior="reset" silent-autoplay="false" volume-control="true"></wistia-player>
 <button
   type="button"
   class="archive-player-close"
@@ -1683,7 +1762,7 @@ loadReactions();
         </button>
 <wistia-player
   id="podcast-wistia-player"
-  class="podcast-wistia-player"
+  class="podcast-wistia-player" inert aria-hidden="true" tabindex="-1" preload="none" muted="true" autoplay="false"
   media-id="9jkfadh9mi"
   aspect="1.7777777777777777"
   end-video-behavior="reset" silent-autoplay="false" volume-control="true">
@@ -1748,6 +1827,8 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
 
     document.querySelectorAll("#archive-new-player audio, #archive-new-player wistia-player").forEach(p => p.pause?.());
     screen.classList.add("is-playing");
+    buddyPlayback.setInteractive(player,true);
+    buddyPlayback.claim(player);
     player.silentAutoplay = false;
     player.muted = false;
     player.volumeControl = true;
@@ -1759,7 +1840,7 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
       .forEach(otherPlayer => otherPlayer.pause?.());
   }
 
-  player.addEventListener("ended", () => {player.pause?.();if (typeof player.currentTime === "number") player.currentTime = 0;screen.classList.remove("is-playing");});
+  player.addEventListener("ended", () => {player.pause?.();if (typeof player.currentTime === "number") player.currentTime = 0;screen.classList.remove("is-playing");buddyPlayback.release(player);buddyPlayback.setInteractive(player,false);});
   playButton.addEventListener("click", playPodcast);
   document.querySelector("#podcast .view-podcasts")
     .addEventListener("click", playPodcast);
@@ -2229,7 +2310,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const current = player.querySelector("wistia-player, audio");
 
       if (current && typeof current.pause === "function") {
-        current.pause();
+        buddyPlayback.release(current);
       }
 
     }
@@ -2271,6 +2352,8 @@ document.addEventListener("DOMContentLoaded", function () {
         audio.src = item.audio;
         audio.setAttribute("aria-label", item.title);
         card.append(audio);
+        buddyPlayback.bind(audio);
+        buddyPlayback.claim(audio);
         audio.play().catch(() => {});
       } else {
         const media = document.createElement("wistia-player");
@@ -2280,6 +2363,11 @@ document.addEventListener("DOMContentLoaded", function () {
         media.setAttribute("end-video-behavior", "reset");
         media.setAttribute("aria-hidden", "true");
         media.setAttribute("tabindex", "-1");
+        media.setAttribute("inert","");
+        media.setAttribute("autoplay","false");
+        media.setAttribute("muted","true");
+        media.setAttribute("preload","none");
+        buddyPlayback.bind(media);
         const controls = document.createElement("div");
         controls.className = "archive-audio-controls";
         const play = document.createElement("button");
@@ -2318,6 +2406,7 @@ document.addEventListener("DOMContentLoaded", function () {
         play.addEventListener("click", () => {
           if (media.state === "playing") media.pause?.();
           else {
+            buddyPlayback.claim(media);
             media.silentAutoplay = false;
             media.muted = false;
             const result = media.play?.();
@@ -2366,8 +2455,13 @@ document.addEventListener("DOMContentLoaded", function () {
       video.setAttribute("end-video-behavior", "reset");
       video.setAttribute("silent-autoplay","false");
       video.setAttribute("volume-control","true");
+      video.setAttribute("preload","none");
+      video.setAttribute("autoplay","false");
+      buddyPlayback.bind(video);
+      buddyPlayback.claim(video);
 
       video.addEventListener("api-ready", function () {
+        if (!video.isConnected || !buddyPlayback.isOwner(video)) return;
         video.silentAutoplay = false;
         video.muted = false;
         if (video.volume === 0) video.volume = 1;
@@ -4828,6 +4922,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (youtubeReady) { try { youtubeAPI.stopVideo();youtubeAPI.cueVideoById({videoId:"znN4-aRryEI",startSeconds:0}); } catch (_) {} }
     else youtubeFrame?.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}), "https://www.youtube.com");
   }
+  buddyPlayback.setYoutubePause(() => {
+    if (youtubeReady) { try {youtubeAPI.mute();youtubeAPI.pauseVideo();} catch (_) {} }
+    else youtubeFrame?.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube.com");
+  });
   function pauseOtherMedia() {
     document.querySelectorAll("#archive-new-player audio, #archive-new-player wistia-player, #podcast wistia-player").forEach(p => p.pause?.());
   }
@@ -4839,14 +4937,18 @@ document.addEventListener("DOMContentLoaded", function () {
       player.pause?.();
       if (previous && selections[previous]?.id && player.id === "top-story-wistia-" + selections[previous].id && typeof player.currentTime === "number") player.currentTime = 0;
       player.classList.remove("is-active");
+      buddyPlayback.release(player);
+      buddyPlayback.setInteractive(player,false);
     });
+    if (previous === "youtube") buddyPlayback.release(youtubeFrame);
+    buddyPlayback.setInteractive(youtubeFrame,false);
     if (stopYT && previous === "youtube") stopYoutube();
     mediaFrame.classList.remove("wistia-active","bs-youtube-active");
     if (resetSelection) setSelected("testimony");
   }
   function startWistia(player, key) {
     const start = () => {
-      if (active !== key) return;
+      if (active !== key || !buddyPlayback.isOwner(player)) return;
       player.silentAutoplay = false;
       player.muted = false;
       player.volumeControl = true;
@@ -4854,10 +4956,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const result = player.play?.();
       result?.catch?.(() => {}); // if blocked, the Wistia play control remains visible
     };
+    buddyPlayback.setInteractive(player,true);
+    buddyPlayback.claim(player);
     if (typeof player.play === "function") start();
     else player.addEventListener("api-ready", start, {once:true});
   }
   function startYoutube() {
+    buddyPlayback.setInteractive(youtubeFrame,true);
+    buddyPlayback.claim(youtubeFrame);
     if (!youtubeReady) return; // Native player controls remain available once ready.
     try {
       youtubeAPI.unMute();
@@ -4914,8 +5020,17 @@ document.addEventListener("DOMContentLoaded", function () {
     function attachYoutube() {
       if (!window.YT?.Player || youtubeAPI) return;
       youtubeAPI = new YT.Player(youtubeFrame, {events:{
-        onReady: () => {youtubeReady = true;if (active === "youtube") startYoutube();},
-        onStateChange: event => {if (active === "youtube" && event.data === YT.PlayerState.ENDED) stopFeature();}
+        onReady: () => {youtubeReady = true;if (active === "youtube" && buddyPlayback.isOwner(youtubeFrame)) startYoutube();},
+        onStateChange: event => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            if (active !== "youtube") {youtubeAPI.mute();youtubeAPI.pauseVideo();return;}
+            if (!buddyPlayback.isOwner(youtubeFrame)) {
+              if (document.activeElement === youtubeFrame) {buddyPlayback.claim(youtubeFrame);youtubeAPI.unMute();}
+              else {youtubeAPI.mute();youtubeAPI.pauseVideo();}
+            }
+          }
+          if (active === "youtube" && event.data === YT.PlayerState.ENDED) stopFeature();
+        }
       }});
     }
     if (window.YT?.Player) attachYoutube();
@@ -6225,11 +6340,15 @@ document.addEventListener("DOMContentLoaded", () => {
  try {position();} finally {document.documentElement.classList.remove("bs-layout-pending");}
  const menu=by("bs-mobile-menu-toggle"), nav=by("bs-main-nav"), header=document.querySelector("body > header");
  const mobile=window.matchMedia("(max-width:880px)");
+ const socials=header.querySelector(".bs-mobile-social");
+ const connect=header.querySelector(".bs-header-connect");
+ function positionSocial(){if(mobile.matches) nav.append(socials);else header.insertBefore(socials,connect);}
+ positionSocial();
  function setMenu(open){header.classList.toggle("bs-menu-open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");menu.firstElementChild.textContent=open?"×":"☰";}
  menu.addEventListener("click",()=>setMenu(menu.getAttribute("aria-expanded")!=="true"));
  nav.addEventListener("click",(event)=>{if(mobile.matches&&event.target.closest("a"))setMenu(false);});
  document.addEventListener("keydown",(event)=>{if(event.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){setMenu(false);menu.focus();}});
- mobile.addEventListener("change",()=>setMenu(false));
+ mobile.addEventListener("change",()=>{setMenu(false);positionSocial();});
  const ticker=by("bs-ticker-toggle");ticker.addEventListener("click",()=>{const paused=ticker.getAttribute("aria-pressed")==="true";ticker.setAttribute("aria-pressed",String(!paused));ticker.textContent=paused?"Pause scrolling":"Resume scrolling";by("bs-logo-strip").classList.toggle("is-paused",!paused);});
 });
 </script>
