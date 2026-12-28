@@ -9081,3 +9081,16 @@ html.bs-modern .bs-about-details .closing-row{grid-template-columns:1fr!importan
   html.bs-modern #interviews .lower-card-grid .lower-media-card:last-child > p{display:none!important;}
   html.bs-modern #interviews .bs-mobile-interview-description{display:block;padding:0 0 10px;}
 }
+
+/* Playback follows the selected story and sponsor panels span the content column. */
+.bs-feature-meta .bs-feature-kind{background:transparent;color:#18e4da;padding:0;}
+@media(min-width:881px){
+ html.bs-modern #homepage-advertisements{width:100%!important;max-width:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(16px,2vw,30px)!important;}
+}
+@media(max-width:880px){
+ html.bs-modern body > header .bs-mobile-social {gap:15px!important;justify-content:flex-start;}
+ html.bs-modern body > header .bs-mobile-social a {display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;padding:0!important;border:1px solid #51565a!important;border-radius:4px;color:#fff!important;font-size:24px!important;}
+ html.bs-modern body > header .bs-mobile-social a svg {width:24px;height:24px;}
+ html.bs-modern body > header .bs-mobile-social a:focus-visible {outline:2px solid #18e4da;outline-offset:3px;}
+}
+html.bs-modern .bs-about-details .studio-content{grid-template-columns:1fr!important;}
