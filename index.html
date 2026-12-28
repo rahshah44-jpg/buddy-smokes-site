@@ -25,7 +25,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=64">
+<link rel="stylesheet" href="styles.css?v=65">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -185,7 +185,8 @@
   <span class="site-logo-tm" aria-hidden="true">™</span><span class="bs-brand-text" hidden>BUDDY SMOKES™<small>THE CANNABIS CAMPAIGN™</small></span>
 </a>
 
-  <nav class="main-nav">
+  <button class="bs-mobile-menu-toggle" id="bs-mobile-menu-toggle" type="button" aria-controls="bs-main-nav" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">☰</span></button>
+  <nav class="main-nav" id="bs-main-nav">
 
     <a class="bs-old-nav" href="#studio-about">ABOUT</a>
 <a href="#culture-banner">CULTURE</a>
@@ -201,6 +202,7 @@
       </button>
     </div>
 
+    <div class="bs-mobile-social" aria-label="Social media"><span>FOLLOW US</span><a href="https://www.youtube.com/@BuddySmokes-srl" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/rahshahvincent/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@rahshah.vincent" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://bsky.app/profile/rahshah.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></div>
   </nav>
 <a class="bs-header-connect bs-desktop-nav" href="#newsletter-subscribe-form">CONNECT</a>
 </header>
@@ -1819,6 +1821,7 @@ All Buds, No Bullshit<span class="tm-mark">™</span>
       <p>
         Unfiltered conversations from the Buddy Smokes Interview Room.
       </p>
+      <div class="bs-mobile-interview-description"><h3>What to Expect</h3><p>Original conversations with creators, artists and voices from the culture, exploring music, storytelling and cannabis culture.</p></div>
     </article>
 
   </div>
@@ -3142,11 +3145,11 @@ item.articleLink.click();
 
 </script>
 
-  <section class="bs-desktop-only bs-band" id="bs-music" hidden><div class="bs-section-head"><h2>Cannabis in the Music</h2><p>Watch & Listen · Original music from The Resin Team and cannabis-inspired music by guest artists.</p></div><div class="bs-music-grid"><button type="button" class="bs-small-card " data-bs-play="sweet"><img src="assets/images/sweet-blossom.png" alt=""><span class="bs-category">Music · World premiere</span><strong>SWEET BLOSSOM</strong><span class="bs-card-description">Dream ft. Sour Diesel</span></button><button type="button" class="bs-small-card " data-bs-play="youtube"><span class="bs-smoke-thumbnail" aria-hidden="true"></span><span class="bs-category">Music video</span><strong>THEY WANT NO SMOKE</strong><span class="bs-card-description">Buddy Smokes</span></button><a class="bs-guest bs-guest-link" href="https://www.youtube.com/watch?v=lj9FVlEtknU" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual">▶ WATCH ON YOUTUBE</div><span class="bs-category">Official music video</span><strong>DR. GREENTHUMB</strong><p>Cypress Hill</p></a><a class="bs-guest bs-guest-link" href="https://www.youtube.com/watch?v=Wa5B22KAkEk" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual">▶ WATCH ON YOUTUBE</div><span class="bs-category">Official music video</span><strong>YOUNG, WILD &amp; FREE</strong><p>Snoop Dogg &amp; Wiz Khalifa ft. Bruno Mars</p></a></div></section><section class="bs-desktop-only bs-band" id="bs-product" hidden><div class="bs-section-head"><h2>Buddy Smokes™ Products</h2><p>Original merchandise — store in development.</p></div><div class="bs-product-panel"><strong>COMING SOON</strong><p>Original Buddy Smokes™ apparel and merchandise.</p></div></section><section class="bs-desktop-only bs-ticker" id="bs-logo-strip" hidden aria-label="Future sponsor logo positions"><p>PARTNER LOGO STRIP · RESERVED POSITIONS</p><div class="bs-ticker-window"><div class="bs-ticker-track"><div class="bs-logo-slot" >PARTNER LOGO 01</div><div class="bs-logo-slot" >PARTNER LOGO 02</div><div class="bs-logo-slot" >PARTNER LOGO 03</div><div class="bs-logo-slot" >PARTNER LOGO 04</div><div class="bs-logo-slot" >PARTNER LOGO 05</div><div class="bs-logo-slot" >PARTNER LOGO 06</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 01</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 02</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 03</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 04</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 05</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 06</div></div></div><button type="button" id="bs-ticker-toggle" aria-pressed="false">Pause scrolling</button></section>
+  <section class="bs-desktop-only bs-band" id="bs-music" hidden><div class="bs-section-head"><h2>Cannabis in the Music</h2><p>Featured music videos from guest artists exploring cannabis in music and culture.</p></div><div class="bs-music-grid"><a class="bs-guest bs-guest-link" href="https://www.youtube.com/watch?v=lj9FVlEtknU" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual"><img class="bs-guest-thumb" src="https://i.ytimg.com/vi/lj9FVlEtknU/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="bs-guest-watch">▶ WATCH ON YOUTUBE</span></div><span class="bs-category">Featured video</span><strong>DR. GREENTHUMB</strong><p>Cypress Hill</p></a><a class="bs-guest bs-guest-link" href="https://www.grammy.com/video/snoop-dogg-wiz-khalifa-young-wild-and-free-ft-bruno-mars-official-video/" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual"><img class="bs-guest-thumb" src="https://img.youtube.com/vi/Wa5B22KAkEk/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="bs-guest-watch">▶ WATCH ON GRAMMY</span></div><span class="bs-category">Featured video</span><strong>YOUNG, WILD &amp; FREE</strong><p>Snoop Dogg &amp; Wiz Khalifa ft. Bruno Mars</p></a><a class="bs-guest bs-guest-link bs-guest-desktop-extra" href="https://www.youtube.com/watch?v=9PukqhfMxfc" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual"><img class="bs-guest-thumb" src="https://i.ytimg.com/vi/9PukqhfMxfc/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="bs-guest-watch">▶ WATCH ON YOUTUBE</span></div><span class="bs-category">Featured video</span><strong>MEDICATION</strong><p>Damian Marley ft. Stephen Marley</p></a><a class="bs-guest bs-guest-link bs-guest-desktop-extra" href="https://www.drdre.com/video/dr-dre-kush-ft-snoop-dogg-akon/" target="_blank" rel="noopener noreferrer"><div class="bs-guest-visual"><img class="bs-guest-thumb" src="https://i.ytimg.com/vi/BuJDaOVz2qY/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="bs-guest-watch">▶ WATCH ON DR. DRE</span></div><span class="bs-category">Featured video</span><strong>KUSH</strong><p>Dr. Dre ft. Snoop Dogg &amp; Akon</p></a></div></section><section class="bs-desktop-only bs-band" id="bs-product" hidden><div class="bs-section-head"><h2>Buddy Smokes™ Products</h2><p>Original merchandise — store in development.</p></div><div class="bs-product-panel"><strong>COMING SOON</strong><p>Original Buddy Smokes™ apparel and merchandise.</p></div></section><section class="bs-desktop-only bs-ticker" id="bs-logo-strip" hidden aria-label="Future sponsor logo positions"><p>PARTNER LOGO STRIP · RESERVED POSITIONS</p><div class="bs-ticker-window"><div class="bs-ticker-track"><div class="bs-logo-slot" >PARTNER LOGO 01</div><div class="bs-logo-slot" >PARTNER LOGO 02</div><div class="bs-logo-slot" >PARTNER LOGO 03</div><div class="bs-logo-slot" >PARTNER LOGO 04</div><div class="bs-logo-slot" >PARTNER LOGO 05</div><div class="bs-logo-slot" >PARTNER LOGO 06</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 01</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 02</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 03</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 04</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 05</div><div class="bs-logo-slot" aria-hidden="true">PARTNER LOGO 06</div></div></div><button type="button" id="bs-ticker-toggle" aria-pressed="false">Pause scrolling</button></section>
 </main>
 
 
-<footer><div class="bs-footer-explore bs-desktop-only" hidden><div><strong>BUDDY SMOKES™ &amp; THE CANNABIS CAMPAIGN™</strong><p>My Story Pictures creates original characters, music and stories built to spark conversation.</p><img class="bs-msp-footer-logo" src="assets/images/my-story-pictures-studio-logo.png" alt="My Story Pictures logo" loading="lazy"></div><nav aria-label="Explore"><h3>EXPLORE</h3><a href="#culture-banner">Culture</a><a href="#bs-music">Cannabis in the Music</a><a href="#podcast">Podcast</a><a href="#interviews">Interviews</a><a href="#characters">The Resin Team</a><a href="#archive">Archive</a><a href="#bs-product">Product</a></nav><div><h3>STAY CONNECTED</h3><p>Get the latest updates, new drops and exclusive content.</p><a href="#newsletter-subscribe-form">JOIN OUR NEWSLETTER</a></div></div>
+<footer><div class="bs-footer-explore bs-desktop-only" hidden><div><strong class="bs-footer-brand"><span>BUDDY SMOKES™ &amp;</span> <span>THE CANNABIS CAMPAIGN™</span></strong><p>My Story Pictures creates original characters, music and stories built to spark conversation.</p><img class="bs-msp-footer-logo" src="assets/images/my-story-pictures-studio-logo.png" alt="My Story Pictures logo" loading="lazy"></div><nav aria-label="Explore"><h3>EXPLORE</h3><a href="#culture-banner">Culture</a><a href="#bs-music">Cannabis in the Music</a><a href="#podcast">Podcast</a><a href="#interviews">Interviews</a><a href="#characters">The Resin Team</a><a href="#archive">Archive</a><a href="#bs-product">Product</a></nav><div><h3>STAY CONNECTED</h3><p>Get the latest updates, new drops and exclusive content.</p><a href="#newsletter-subscribe-form">JOIN OUR NEWSLETTER</a></div></div>
 
   <p class="footer-copyright">
     © My Story Pictures. All Rights Reserved.
@@ -6183,13 +6186,13 @@ document.addEventListener("DOMContentLoaded", () => {
  const reactionDialogs=[by("join-conversation-modal"),by("all-reactions-modal")].filter(Boolean);
  // Real podcast player remains inside #podcast. The new ad is a separate, stable placement.
  const podrow=document.createElement("div");podrow.className="bs-podcast-row bs-desktop-only";podrow.hidden=true;
- const podad=document.createElement("aside");podad.className="advertisement-panel bs-podcast-ad";podad.dataset.sponsorSlot="podcast_presenting";podad.innerHTML='<span class="bs-category">ADVERTISEMENT</span><div><strong>Podcast sponsor</strong><p>Premium advertisement placement</p><span>PODCAST AD · RESERVED</span></div>';
+ const podad=document.createElement("aside");podad.className="advertisement-panel bs-podcast-ad";podad.dataset.sponsorSlot="podcast_presenting";podad.innerHTML='<span class="bs-category">ADVERTISEMENT</span><div><strong>Podcast Sponsor</strong><p>Premium advertisement placement</p><span>PODCAST AD · RESERVED</span></div>';
  podrow.append(podad);main.append(podrow);
  const lead=document.createElement("div");lead.className="bs-interview-lead bs-desktop-only";lead.hidden=true;
  const copy=document.createElement("div");copy.className="bs-interview-copy";copy.innerHTML='<span class="bs-category">COMING SOON</span><h3>Creators. Artists. Voices from the culture.</h3><p>Original conversations about storytelling, music, cannabis culture and the people shaping it.</p><a href="#interviews">EXPLORE THE INTERVIEW ROOM</a>';
  lead.append(copy);interview.querySelector(".lower-card-grid").before(lead);
- const aboutDetails=document.createElement("details");aboutDetails.className="bs-about-details bs-desktop-only";aboutDetails.hidden=true;aboutDetails.innerHTML="<summary>About MSP</summary>";document.querySelector("footer .bs-footer-explore").after(aboutDetails);
- const adHeading=document.createElement("div");adHeading.className="bs-ad-heading bs-desktop-only";adHeading.hidden=true;adHeading.innerHTML='<h2>Founding sponsors</h2><p>Four reserved advertising placements.</p>';ads.before(adHeading);
+ const aboutDetails=document.createElement("details");aboutDetails.className="bs-about-details bs-desktop-only";aboutDetails.hidden=true;aboutDetails.innerHTML="<summary>About MSP</summary>";document.querySelector('footer nav[aria-label="Explore"]').append(aboutDetails);
+ const adHeading=document.createElement("div");adHeading.className="bs-ad-heading bs-desktop-only";adHeading.hidden=true;adHeading.innerHTML='<h2>Founding Sponsors</h2><p>Four reserved advertising placements.</p>';ads.before(adHeading);
  const oldTitles=[...interview.querySelectorAll(".lower-media-card")].map(card=>({card,title:card.querySelector("h3").textContent,description:card.querySelector("p").textContent}));
  function position() {
     document.documentElement.classList.add("bs-modern");
@@ -6203,6 +6206,13 @@ document.addEventListener("DOMContentLoaded", () => {
     oldTitles[2].card.querySelector("h3").textContent="Unfiltered conversations";
  }
  position();
+ const menu=by("bs-mobile-menu-toggle"), nav=by("bs-main-nav"), header=document.querySelector("body > header");
+ const mobile=window.matchMedia("(max-width:880px)");
+ function setMenu(open){header.classList.toggle("bs-menu-open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");menu.firstElementChild.textContent=open?"×":"☰";}
+ menu.addEventListener("click",()=>setMenu(menu.getAttribute("aria-expanded")!=="true"));
+ nav.addEventListener("click",(event)=>{if(mobile.matches&&event.target.closest("a"))setMenu(false);});
+ document.addEventListener("keydown",(event)=>{if(event.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){setMenu(false);menu.focus();}});
+ mobile.addEventListener("change",()=>setMenu(false));
  const ticker=by("bs-ticker-toggle");ticker.addEventListener("click",()=>{const paused=ticker.getAttribute("aria-pressed")==="true";ticker.setAttribute("aria-pressed",String(!paused));ticker.textContent=paused?"Pause scrolling":"Resume scrolling";by("bs-logo-strip").classList.toggle("is-paused",!paused);});
 });
 </script>
