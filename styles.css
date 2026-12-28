@@ -8814,7 +8814,8 @@ html.bs-modern .bs-podcast-row { display:grid !important;grid-template-columns:c
 html.bs-modern #podcast { display:block !important;width:100% !important;min-width:0 !important;margin:0 !important;padding:0 !important;border:0 !important;background:transparent !important; }
 html.bs-modern #podcast .podcast-frame { display:grid !important;grid-template-columns:1fr !important;gap:0 !important;width:100% !important;border:0 !important;background:#101114 !important;box-shadow:none !important; }
 html.bs-modern #podcast .podcast-player-shell,html.bs-modern #podcast .podcast-screen { width:100% !important;min-height:0 !important;max-width:none !important; }
-html.bs-modern #podcast .podcast-screen { aspect-ratio:16/9; height:auto !important; }
+html.bs-modern #podcast .podcast-player-shell { border:0; }
+html.bs-modern #podcast .podcast-screen { aspect-ratio:16/9; height:auto !important; box-sizing:border-box; border:1px solid #18e4da; }
 html.bs-modern #podcast .podcast-info { color:#fff !important;background:#101114 !important;padding:20px !important;width:100% !important; }
 html.bs-modern #podcast .podcast-info h2 { color:white !important; }
 html.bs-modern #podcast .podcast-info p { color:#c7c8cb !important; }
