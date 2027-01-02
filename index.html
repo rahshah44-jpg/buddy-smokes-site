@@ -2455,24 +2455,37 @@ document.addEventListener("DOMContentLoaded", function () {
       video.setAttribute("aspect", "1.7777777777777777");
       video.setAttribute("end-video-behavior", "reset");
       video.setAttribute("silent-autoplay","false");
+      video.setAttribute("muted","false");
+      video.setAttribute("volume","1");
       video.setAttribute("volume-control","true");
-      video.setAttribute("preload","none");
+      video.setAttribute("controls-visible-on-load","true");
+      video.setAttribute("preload","metadata");
       video.setAttribute("autoplay","false");
       buddyPlayback.bind(video);
       buddyPlayback.claim(video);
 
-      video.addEventListener("api-ready", function () {
+      function startWithSound() {
         if (!video.isConnected || !buddyPlayback.isOwner(video)) return;
-        video.silentAutoplay = false;
+        if (typeof video.play !== "function") return;
+        try {
+          video.silentAutoplay = false;
+          video.muted = false;
+          if (video.volume === 0) video.volume = 1;
+          video.play()?.catch?.(() => {});
+        } catch (_) {}
+      }
+
+      // The first play must have sound, including a native play-button fallback.
+      video.addEventListener("play", () => {
+        if (!buddyPlayback.isOwner(video)) return;
         video.muted = false;
         if (video.volume === 0) video.volume = 1;
-        if (typeof video.play === "function") {
-          video.play()?.catch?.(() => {});
-        }
-
       }, { once: true });
+      video.addEventListener("api-ready", startWithSound, { once: true });
 
       player.append(heading, video);
+      // Try during the actual Archive-card click, while browser activation is valid.
+      startWithSound();
 
       if (window.matchMedia("(max-width: 720px)").matches) {
         player.scrollIntoView({
